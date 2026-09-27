@@ -3,6 +3,15 @@ set -euo pipefail
 
 # variant-calling pipeline
 
+# positional arguments
+SHEET=${1:?usage: run_pipeline.sh <samplesheet.csv> <outdir> [last-stage]}
+OUT=${2:?usage: run_pipeline.sh <samplesheet.csv> <outdir> [last-stage]}
+LAST=${3:-publish}
+
+# execution order
+STAGES=(validate qc_raw trim align postprocess quantify merge analyze qc_report publish)
+
+
 stage_validate() {
 	echo "stage 0"
 }
@@ -42,3 +51,11 @@ stage_qc_report() {
 stage_publish() {
 	echo "stage 9 - bash"
 }
+
+
+# Run stages in order and stop at LAST
+for stage in "${STAGES[@]}"; do
+    "stage_${stage}"
+
+    [[ "$stage" == "$LAST" ]] && break
+done
