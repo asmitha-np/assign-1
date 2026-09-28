@@ -23,7 +23,7 @@ So, I changed the order to sort -> mark duplicates -> index. I also included `sa
 ## 6. Pipeline script not executable
 When I tried to run `run_pipeline.sh` directly, Bash returned `Permission denied` before any pipeline stage started. I checked the script permissions and found that the executable permission was not set. I fixed this using `chmod +x run_pipeline.sh`, after which the script could be launched directly.
 
+## 7. Ran smoke-test with incorrect samplesheet
+Might be the silliest error from my end. After successfully completing the first five stages, Stage 0 suddenly failed when I was testing Stage 6. The error messages pointed to FASTQ locations on the HPC instead of my local smoke-test files. This happened because I launched the pipeline from the repository root, which also contained a samplesheet.csv, so the pipeline used that samplesheet instead of the smoke-test one. I fixed it by changing to the smoke-test directory and confirming that samplesheet.csv referred to the correct smoke samples before rerunning the pipeline. Stage 0 then passed, and Stage 6 ran successfully.
 
 
-
- 
