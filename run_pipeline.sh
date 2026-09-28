@@ -23,9 +23,11 @@ source "$CONFIG"
 QC="${OUT}/qc_raw"
 TRIM="${OUT}/trim"
 ALIGN="${OUT}/align"
+GVCF="${OUT}/gvcf"
+
 LOG="${OUT}/logs"
 
-mkdir -p "$QC" "$TRIM" "$ALIGN" "$LOG"
+mkdir -p "$QC" "$TRIM" "$ALIGN" "$GVCF" "$LOG"
 
 
 # execution order
@@ -333,10 +335,48 @@ stage_postprocess() {
     log "alignment post-processing complete"
 }
 
+
+# STAGE 5
 stage_quantify() {
-	echo "stage 5 - GATK HaplotypeCaller"
+    local id cond rep lt r1 r2
+    local bam_in gvcf_out
+
+    log "running GATK HaplotypeCaller"
+
+    while IFS=, read -r id cond rep lt r1 r2; do
+
+        bam_in="$ALIGN/${id}.dedup.bam"
+        gvcf_out="$GVCF/${id}.g.vcf.gz"
+
+        log "$id: calling variants in GVCF mode"
+
+        gatk HaplotypeCaller \
+            -R "$REF" \
+            -I "$bam_in" \
+            -O "$gvcf_out" \
+	    -L "$REGION" \
+            -ERC GVCF \
+            2> "$LOG/${id}_haplotypecaller.log"
+
+        if [[ ! -s "$gvcf_out" ]]; then
+            log "ERROR: $id: HaplotypeCaller produced no GVCF"
+            return 1
+        fi
+
+        if [[ ! -s "${gvcf_out}.tbi" ]]; then
+            log "ERROR: $id: HaplotypeCaller produced no GVCF index"
+            return 1
+        fi
+
+        log "$id: GVCF complete"
+
+    done < <(tail -n +2 "$SHEET")
+
+    log "GVCF calling complete"
 }
 
+
+# STAGE 6
 stage_merge() {
 	echo "stage 6 - GATK GenomicsDBImport+GenotypeGVCFs"
 }
