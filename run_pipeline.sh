@@ -26,10 +26,10 @@ ALIGN="${OUT}/align"
 GVCF="${OUT}/gvcf"
 COHORT="${OUT}/cohort"
 REPORT="${OUT}/report"
-
+RESULTS="${OUT}/results"
 LOG="${OUT}/logs"
 
-mkdir -p "$QC" "$TRIM" "$ALIGN" "$GVCF" "$COHORT" "$REPORT" "$LOG"
+mkdir -p "$QC" "$TRIM" "$ALIGN" "$GVCF" "$COHORT" "$REPORT" "$RESULTS" "$LOG"
 
 
 # execution order
@@ -490,10 +490,46 @@ stage_qc_report() {
 }
 
 
-
+# STAGE 9
 stage_publish() {
-	echo "stage 9 - bash"
+    local filtered_vcf variants_tsv manifest script_dir
+
+    filtered_vcf="$COHORT/cohort.filtered.vcf.gz"
+    variants_tsv="$RESULTS/variants.tsv"
+    manifest="$RESULTS/manifest.json"
+    script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+    log "publishing final results"
+
+    # write a tidy table from the filtered cohort VCF
+    {
+        printf 'CHROM\tPOS\tREF\tALT\tQUAL\tFILTER\n'
+        bcftools query \
+            -f '%CHROM\t%POS\t%REF\t%ALT\t%QUAL\t%FILTER\n' \
+            "$filtered_vcf"
+    } > "$variants_tsv"
+
+    if [[ ! -s "$variants_tsv" ]]; then
+        log "ERROR: variant TSV was not produced"
+        return 1
+    fi
+
+    # write the run manifest using the supplied helper
+    bash "$script_dir/lib/write_manifest.sh" \
+        "$manifest" \
+        "$SHEET" \
+        "$REF" \
+        "$REGION"
+
+    if [[ ! -s "$manifest" ]]; then
+        log "ERROR: manifest was not produced"
+        return 1
+    fi
+
+    log "results in ${RESULTS}:"
+    ls -1 "$RESULTS" >&2
 }
+
 
 
 # Run stages in order and stop at LAST

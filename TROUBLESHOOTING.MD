@@ -28,3 +28,10 @@ Might be the silliest error from my end. After successfully completing the first
 
 ## 8. Hard-filtering made all variants pass
 After running GATK VariantFiltration with QD < 2.0, I noticed that all 2965 variants in the filtered VCF were marked as PASS. I thought this meant that the filtering step was not working. I checked the QD values in the cohort VCF using bcftools and found that the minimum QD was 2.92, so none of the variants actually met the QD < 2.0 failure condition. I also compared the Stage 7 VCF against the planted smoke-test SNVs and recovered 100% for smoke_01, 99% for smoke_02, and 92% for smoke_03. Therefore, I kept the filtering threshold unchanged rather than adjusting it simply to force variants to fail.
+
+## 9. Purpose of manifest.json
+When I first reached Stage 9, I did not fully understand why the pipeline needed a `manifest.json` file or why the assignment emphasized committing the repository before running the pipeline. I initially thought the manifest was simply another output/report file. After reviewing the assignment instructions and the provided `write_manifest.sh`, I understood that the manifest is a record of how the results were produced. It records information such as the reference, region, software versions, and the Git SHA of the pipeline code. I also learned that running the pipeline after modifying tracked files but before committing them results in a `-dirty` Git SHA, because the recorded commit no longer exactly represents the code that produced the results.
+
+For the final smoke run, I therefore made sure the completed pipeline code was committed before running all ten stages, so the manifest could point to the code used to generate the submitted VCF.
+
+
