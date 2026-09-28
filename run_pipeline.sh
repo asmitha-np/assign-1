@@ -8,13 +8,24 @@ SHEET=${1:?usage: run_pipeline.sh <samplesheet.csv> <outdir> [last-stage]}
 OUT=${2:?usage: run_pipeline.sh <samplesheet.csv> <outdir> [last-stage]}
 LAST=${3:-publish}
 
+# load pipeline configuration
+CONFIG="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/conf/pipeline.env"
+
+if [[ ! -f "$CONFIG" ]]; then
+    printf 'ERROR: configuration file not found: %s\n' "$CONFIG" >&2
+    exit 1
+fi
+
+source "$CONFIG"
+
+
 # location configuration
 QC="${OUT}/qc_raw"
 TRIM="${OUT}/trim"
-
+ALIGN="${OUT}/align"
 LOG="${OUT}/logs"
 
-mkdir -p "$QC" "$TRIM" "$LOG"
+mkdir -p "$QC" "$TRIM" "$ALIGN" "$LOG"
 
 
 # execution order
@@ -187,11 +198,66 @@ stage_trim() {
 }
 
 
-#STAGE 3
+# STAGE 3
 stage_align() {
-	echo "stage 3 - BWA-MEM"	
+    local id cond rep lt r1 r2
+    local trim_r1 trim_r2 sam_out read_group
+
+    log "running BWA-MEM alignment"
+
+    while IFS=, read -r id cond rep lt r1 r2; do
+
+        trim_r1="$TRIM/${id}_R1.fastq.gz"
+        sam_out="$ALIGN/${id}.sam"
+
+        read_group="@RG\tID:${id}\tSM:${id}"
+
+        if [[ "$lt" == "paired" ]]; then
+            trim_r2="$TRIM/${id}_R2.fastq.gz"
+
+            log "$id: aligning paired-end reads"
+
+            bwa mem \
+                -R "$read_group" \
+                "$REF" \
+                "$trim_r1" \
+                "$trim_r2" \
+                > "$sam_out" \
+                2> "$LOG/${id}_bwa.log"
+
+        else
+            log "$id: aligning single-end reads"
+
+            bwa mem \
+                -R "$read_group" \
+                "$REF" \
+                "$trim_r1" \
+                > "$sam_out" \
+                2> "$LOG/${id}_bwa.log"
+        fi
+
+        if [[ ! -s "$sam_out" ]]; then
+            log "ERROR: $id: BWA-MEM produced no alignment file"
+            return 1
+        fi
+
+	local records
+	records=$(samtools view -c "$sam_out")
+
+	if (( records == 0 )); then
+    	    log "ERROR: $id: BWA-MEM produced no alignment records"
+    	    return 1
+	fi
+
+	log "$id: alignment complete - $records alignment records"
+
+    done < <(tail -n +2 "$SHEET")
+
+    log "alignment complete"
 }
 
+
+# STAGE 4
 stage_postprocess() {
 	echo "stage 4 - samtools, GATK"
 }

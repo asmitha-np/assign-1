@@ -12,4 +12,7 @@ I fixed it by correcting the command to `basename "$r1" .fastq.gz`. After the co
 ## 3. fastp couldn't write trimmed FASTQ files
 Pipeline was running fine and it stopped immediately after printing `smoke_01: trimming paired-end reads`. And the log file also showed failed to open and the directory was not created. I thought I defined TRIM output path while creating fastp code, but I missed the `$` symbol before the `TRIM` while assigning. That was my careless mistake and fixed it when I reviewed later.
 
+## 4. BWA-MEM alignment validation
+In the demo, the professor checked whether HISAT2's overall alignment rate was >50%. I did not apply that same threshold to this pipeline as both are different. Instead I validated it by first checking that SAM file was non-empty and then used `samtools view -c` to confirm that it had alignment records. By updating my code, I am now able to detect the empty/unsuccessful alignment without hard alignment-rate cutoff.
+
  
