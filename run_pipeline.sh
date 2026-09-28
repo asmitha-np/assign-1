@@ -25,10 +25,11 @@ TRIM="${OUT}/trim"
 ALIGN="${OUT}/align"
 GVCF="${OUT}/gvcf"
 COHORT="${OUT}/cohort"
+REPORT="${OUT}/report"
 
 LOG="${OUT}/logs"
 
-mkdir -p "$QC" "$TRIM" "$ALIGN" "$GVCF" "$COHORT" "$LOG"
+mkdir -p "$QC" "$TRIM" "$ALIGN" "$GVCF" "$COHORT" "$REPORT" "$LOG"
 
 
 # execution order
@@ -470,9 +471,25 @@ stage_analyze() {
 }
 
 
+# STAGE 8
 stage_qc_report() {
-	echo "stage 8 - MultiQC"
+    log "generating cohort QC report"
+
+    multiqc \
+        -q \
+        -o "$REPORT" \
+        "$QC" "$LOG" \
+        2> "$LOG/multiqc.log"
+
+    if [[ ! -s "$REPORT/multiqc_report.html" ]]; then
+        log "ERROR: MultiQC produced no report"
+        return 1
+    fi
+
+    log "cohort QC report complete"
 }
+
+
 
 stage_publish() {
 	echo "stage 9 - bash"
