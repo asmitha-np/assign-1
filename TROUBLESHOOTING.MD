@@ -15,4 +15,15 @@ Pipeline was running fine and it stopped immediately after printing `smoke_01: t
 ## 4. BWA-MEM alignment validation
 In the demo, the professor checked whether HISAT2's overall alignment rate was >50%. I did not apply that same threshold to this pipeline as both are different. Instead I validated it by first checking that SAM file was non-empty and then used `samtools view -c` to confirm that it had alignment records. By updating my code, I am now able to detect the empty/unsuccessful alignment without hard alignment-rate cutoff.
 
+## 5. Order of post-process steps
+According to the steps given in the canvas, the postprocess included sort, index and mark duplicates -- I interpreted it in the same order. But indexing at that point will create an index for the intermediate sorted BAM and GATK MarkDuplicates produces a new BAM that will be used in the next stage, making the original index not corresponding to the final BAM. 
+
+So, I changed the order to sort -> mark duplicates -> index. I also included `samtools flagstat` as an additional QC check
+
+## 6. Pipeline script not executable
+When I tried to run `run_pipeline.sh` directly, Bash returned `Permission denied` before any pipeline stage started. I checked the script permissions and found that the executable permission was not set. I fixed this using `chmod +x run_pipeline.sh`, after which the script could be launched directly.
+
+
+
+
  
