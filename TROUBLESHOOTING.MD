@@ -34,4 +34,5 @@ When I first reached Stage 9, I did not fully understand why the pipeline needed
 
 For the final smoke run, I therefore made sure the completed pipeline code was committed before running all ten stages, so the manifest could point to the code used to generate the submitted VCF.
 
-
+## 10. Manifest helper failed
+After completing the full smoke run, the acceptance test reported that `lib/write_manifest.sh` did not satisfy the required `set -euo pipefail` strict mode. The supplied helper used `set -uo pipefail`, so the `-e` option was missing. I changed this line to `set -euo pipefail` so that failures inside the manifest script cause the script to exit instead of continuing. Since this changed a tracked pipeline file, I committed the fix before generating the final smoke-run manifest so that the manifest would record a clean Git commit rather than a `-dirty` state. 

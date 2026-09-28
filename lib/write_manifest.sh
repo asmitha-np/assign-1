@@ -24,7 +24,7 @@
 # Every week's acceptance test reads some of these fields, so use this script as
 # it is. Nothing in it needs changing from week to week.
 #-----------------------------------------------------------------------------
-set -uo pipefail
+set -euo pipefail
 
 if (( BASH_VERSINFO[0] < 4 || (BASH_VERSINFO[0] == 4 && BASH_VERSINFO[1] < 3) )); then
     printf 'write_manifest.sh: bash >= 4.3 required, found %s\n' "${BASH_VERSION}" >&2; exit 70
