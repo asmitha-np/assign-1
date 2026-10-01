@@ -44,3 +44,6 @@ After completing the full smoke run, the acceptance test reported that `lib/writ
 ## 1. Validation of stage 0 failed
 
 After I created `stages/00_validate.sh`, I tested the pipeline with a tmp data and it failed. The error showed that the extra samplesheet columns were being included in `r2`. I used `grep` to inspect both the `run_pipeline.sh` and I realized it had the old stage_validate() function using `tail -n +2 "$SHEET"`, and the new header-based rows were not being used. I replaced it with `rows "$SHEET"`, which selects columns by header name and it passes the test.
+
+## 2. EOF error
+While moving Stage 2 into a separate script, `bash -n run_pipeline.sh` gave an unexpected EOF error. I found that I had missed the closing quotation mark in the line sourcing 02_trim.sh. After adding the missing quote, the syntax check passed and the pipeline validation test ran successfully.
