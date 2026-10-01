@@ -39,7 +39,7 @@ stage_qc_raw() {
             fi
         fi
 
-    done < <(rows "$SHEET")
+    done < <(rows "$SHEET" "${SAMPLE:-}")
 
     log "raw-reads QC complete"
 }

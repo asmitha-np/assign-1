@@ -35,7 +35,7 @@ stage_quantify() {
 
         log "$id: GVCF complete"
 
-    done < <(rows "$SHEET")
+    done < <(rows "$SHEET" "${SAMPLE:-}")
 
     log "GVCF calling complete"
 }

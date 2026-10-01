@@ -74,7 +74,7 @@ stage_postprocess() {
 
         log "$id: post-processing complete"
 
-    done < <(rows "$SHEET")
+    done < <(rows "$SHEET" "${SAMPLE:-}")
 
     log "alignment post-processing complete"
 }

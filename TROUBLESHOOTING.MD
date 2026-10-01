@@ -48,6 +48,8 @@ After I created `stages/00_validate.sh`, I tested the pipeline with a tmp data a
 ## 2. EOF error
 While moving Stage 2 into a separate script, `bash -n run_pipeline.sh` gave an unexpected EOF error. I found that I had missed the closing quotation mark in the line sourcing 02_trim.sh. After adding the missing quote, the syntax check passed and the pipeline validation test ran successfully.
 
-## 3. Used $THREADS to match with slurm
-While updating stages 3 and 4 i used $THREADS because this ensures the number of threads used by these tools matches the CPUs allocated to the SLURM job instead of using default settings. 
+## 3. Used `$THREADS` to match with slurm
+While updating stages 3 and 4 i used `$THREADS` because this ensures the number of threads used by these tools matches the CPUs allocated to the SLURM job instead of using default settings. 
 
+## 4. Fix for single sample for slurm
+When testing `run_sample.sh`, I noticed that my stage scripts from 0-5 used `rows "$SHEET"`. This will cause slurm to process every sample. So, I changed stages 0-5 to use `rows "SHEET" $ "${SAMPLE:-}"`. This will make run_sample.sh to process only the selected samples.

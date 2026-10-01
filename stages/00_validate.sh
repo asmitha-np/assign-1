@@ -39,7 +39,7 @@ stage_validate() {
                 fi
             fi
 
-        done < <(rows "$SHEET")
+        done < <(rows "$SHEET" "${SAMPLE:-}")
 
         # Check for duplicate sample IDs
         local duplicates

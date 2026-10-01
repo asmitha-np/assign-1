@@ -56,7 +56,7 @@ stage_trim() {
 
         log "$id: trimming complete - $((lines / 4)) reads survived"
 
-    done < <(rows "$SHEET")
+    done < <(rows "$SHEET" "${SAMPLE:-}")
 
     log "trimming complete"
 }

@@ -56,7 +56,7 @@ stage_align() {
 
 	log "$id: alignment complete - $records alignment records"
 
-    done < <(rows "$SHEET")
+    done < <(rows "$SHEET" "${SAMPLE:-}")
 
     log "alignment complete"
 }
