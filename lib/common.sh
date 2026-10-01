@@ -1,12 +1,22 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+PIPE_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+
+log() {
+    printf '[%s] %s\n' "$(date +%H:%M:%S)" "$*" >&2
+}
+
+die() {
+    log "ERROR: $*"
+    exit 65
+}
 
 REF=${REF:-/courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa}
 REGION=${REGION:-chr20:1-10000000}
 THREADS=${THREADS:-1}
 
-setup_output_dirs() {
+setup_dirs() {
     QC="${OUT}/qc_raw"
     TRIM="${OUT}/trim"
     ALIGN="${OUT}/align"
