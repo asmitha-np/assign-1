@@ -41,23 +41,7 @@ source "${HERE}/stages/06_merge.sh"
 source "${HERE}/stages/07_analyze.sh"
 
 # STAGE 8
-stage_qc_report() {
-    log "generating cohort QC report"
-
-    multiqc \
-        -q \
-        -o "$REPORT" \
-        "$QC" "$LOG" \
-        2> "$LOG/multiqc.log"
-
-    if [[ ! -s "$REPORT/multiqc_report.html" ]]; then
-        log "ERROR: MultiQC produced no report"
-        return 1
-    fi
-
-    log "cohort QC report complete"
-}
-
+source "${HERE}/stages/08_qc_report.sh"
 
 # STAGE 9
 stage_publish() {
