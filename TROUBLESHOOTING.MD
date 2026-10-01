@@ -1,5 +1,7 @@
 # TROUBLESHOOTING REPORT
 
+# ASSIGNMENT -1
+
 ## 1. Git authentication issue
 Initially, when I tried to push local commits to a remote GitHub repository, it exited because of authentication error and I did not have the chance to enter my creditials. 
 I resolved it by installing GitHub CLI and that allowed for authorization and I was able to push my skeleton file to my repo.
@@ -36,3 +38,9 @@ For the final smoke run, I therefore made sure the completed pipeline code was c
 
 ## 10. Manifest helper failed
 After completing the full smoke run, the acceptance test reported that `lib/write_manifest.sh` did not satisfy the required `set -euo pipefail` strict mode. The supplied helper used `set -uo pipefail`, so the `-e` option was missing. I changed this line to `set -euo pipefail` so that failures inside the manifest script cause the script to exit instead of continuing. Since this changed a tracked pipeline file, I committed the fix before generating the final smoke-run manifest so that the manifest would record a clean Git commit rather than a `-dirty` state. 
+
+# ASSIGNMENT - 2
+
+## 1. Validation of stage 0 failed
+
+After I created `stages/00_validate.sh`, I tested the pipeline with a tmp data and it failed. The error showed that the extra samplesheet columns were being included in `r2`. I used `grep` to inspect both the `run_pipeline.sh` and I realized it had the old stage_validate() function using `tail -n +2 "$SHEET"`, and the new header-based rows were not being used. I replaced it with `rows "$SHEET"`, which selects columns by header name and it passes the test.
