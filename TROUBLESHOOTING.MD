@@ -52,4 +52,16 @@ While moving Stage 2 into a separate script, `bash -n run_pipeline.sh` gave an u
 While updating stages 3 and 4 i used `$THREADS` because this ensures the number of threads used by these tools matches the CPUs allocated to the SLURM job instead of using default settings. 
 
 ## 4. Fix for single sample for slurm
-When testing `run_sample.sh`, I noticed that my stage scripts from 0-5 used `rows "$SHEET"`. This will cause slurm to process every sample. So, I changed stages 0-5 to use `rows "SHEET" $ "${SAMPLE:-}"`. This will make run_sample.sh to process only the selected samples.
+When testing `run_sample.sh`, I noticed that my stage scripts from 0-5 used `rows "$SHEET"`. This will cause slurm to process every sample. So, I changed stages 0-5 to use `rows "SHEET" "${SAMPLE:-}"`. This will make run_sample.sh to process only the selected samples.
+
+## 5. Failed pre-requisites and depency
+I tested the `afterok` dependency using a job and it exited with status 1  and the second job configured to depend on its completion. Since the pre-requisite failed, slurm reported the dependent job was cancelled and it was never executed. Using `afterok` together with `--kill-on-invalid-dep=yes` prevents cohort-level processing from running when its prerequisite job is unsuccessful. No additional code change was required because the dependency handling was working as intended. I kept `--dependency=afterok:${ARRAY_ID}` together with `--kill-on-invalid-dep=yes` in `submit.sh`. This ensured cohort-level joint genotyping will not run when the required per-sample work fails.
+
+## 6.Cancelling a job during an output write and resubmitting
+I submitted an isolated NA12878 run and deliberately cancelled job 10752196 while BWA-MEM was performing the alignment. Slurm recorded the job as cancelled after approximately 1 minute. After cancellation, the alignment directory contained NA12878.sam. Cancellation can leave a large non-empty file even though the stage did not finish. I then resubmitted the same sample without manually deleting the interrupted SAM file and the pipeline finished successfully. For a cancelled run, I would therefore check the job state and downstream outputs before treating existing files as valid.
+
+## 7. Job time out
+I tested the per-sample job with a 2-minute and 5-minute time limit. And Job ID 10751768_1 timed out before the pipeline completed and Slurm reportes the job as TIMEOUT. Completed outputs from earlier stages remained in scratch, but no GVCF was produced. The job-specific temporary directory `/tmp/10751768` was removed after termination. To fix this, I increased the per-sample wall-time request to 20 minutes.
+
+## 8. Checking array index outside the samplesheet
+The cohort samplesheet contains eight samples, so I deliberately submitted array task 9. The job log reported `task 9: no row 9 in /courses/BINF6610.202710/data/samplesheet-variant8.csv`, and Slurm recorded job 10751962_9 as FAILED with exit code 64. I confirmed that the bounds check correctly prevents an invalid array index from starting the pipeline. No changes are required because it worked as intended. For the actual cohort run, the array range remains 1-8.
