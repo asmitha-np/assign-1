@@ -31,4 +31,4 @@ echo "cohort on $(hostname), ${SLURM_CPUS_PER_TASK} cores"
 bash "${PIPELINE_DIR}/run_pipeline.sh" \
     "${SHEET}" \
     "${RUN_ROOT}/run" \
-    publish
+    publish merge

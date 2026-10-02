@@ -8,8 +8,10 @@ HERE=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 SHEET=${1:?usage: run_pipeline.sh <samplesheet.csv> <outdir> [last-stage]}
 OUT=${2:?usage: run_pipeline.sh <samplesheet.csv> <outdir> [last-stage]}
 LAST=${3:-publish}
+FIRST=${4:-validate}
 
 source "${HERE}/lib/common.sh"
+setup_dirs
 
 # execution order - directory set up
 STAGES=(validate qc_raw trim align postprocess quantify merge analyze qc_report publish)
@@ -49,7 +51,15 @@ source "${HERE}/stages/09_publish.sh"
 
 
 # Run stages in order and stop at LAST
+started=0
+
 for stage in "${STAGES[@]}"; do
+    if [[ "$stage" == "$FIRST" ]]; then
+        started=1
+    fi
+
+    (( started )) || continue
+
     "stage_${stage}"
 
     [[ "$stage" == "$LAST" ]] && break
