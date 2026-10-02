@@ -74,3 +74,14 @@ After fixing the `setup_dirs` issue, I noticed that cohort job was repeating Fas
 
 ## 11. Found unused tools in manifest.json
 During the final check, I noticed that manifest.json included HISAT2 and featureCounts even though this assignment is related to variant-calling and neither of the tools was used by the pipeline. I assume this was because of the predefined list of executables available in the shared course environment. I also checked the pipeline stages and confirmed that variant-calling workflow uses only FastQC, fastp, BWA, SAMtools, GATK, bcftools, and MultiQC and not HISAT2 or featureCounts. I left manifest.json unchanged because the additional tools did not affect the pipeline results, as the assignment 2 passed all 10 acceptance  tests.
+
+# ASSIGNMENT - 3
+
+## 1. MultiQC version mismatch
+While checking the container version, the Docker image showed that MultiQC 1.35 was installed but `multiqc --version` reported v1.30. Then when I ran the acceptance test, it detected the same mismatch and gave partial score. I checked the installed package and the executable separately and found out that `which multiqc` pointed to `/opt/conda/bin/multiqc`. Image itself had the correct pinned version but host home directory (which is mounted by apptainer) used my user-level python packages inside the container, even cleaning the environment using `--cleanenv` did not help. I check with user site package disabled and it worked - it reported the the version 1.35. Then I regenerated `cluster-run-container/versions-image.txt` on a compute node with `PYTHONNOUSERSITE=1` and all seven pipeline tool versions matched the required image versions.
+
+## 2. Scratch was not visible in an interactive Apptainer command without an explicit bind
+I tried to access files under `/scratch/${USER}` without explicitly binding the scratch directory into the container and tried to do a manual container check. It did not work, as the expected scratch path was not available from that container invocation. I repeated the same with explicit bind and it worked. The final Slurm script retains explicit bind mounts for the course data and scratch locations instead of relying on host paths. 
+
+## 3. Deliberate failure experiments - running out of time
+The four deliberate failure experiments required for Assignment 3 will be documented below when they are performed. The unpinned-image rebuild experiment was started on October 2 at approximately 6:00 AM. Its second `--pull --no-cache` build will be performed later the same day because the assignment deadline does not allow a full 24-hour interval.
