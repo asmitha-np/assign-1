@@ -1,0 +1,22 @@
+{
+  "run_finished": "2026-10-02T06:20:15Z",
+  "samplesheet": "/courses/BINF6610.202710/data/samplesheet-variant8.csv",
+  "reference": "/courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa",
+  "region": "chr20:1-10000000",
+  "git_sha": "12dbe7e0239351afb243a36ef44bd0c9f00cbbc9",
+  "host": "c0584",
+  "slurm_job_id": "10756146",
+  "slurm_cpus": "2",
+  "container": "none",
+  "tools": {
+    "bwa": "0.7.19-r1273",
+    "samtools": "1.24",
+    "bcftools": "1.24",
+    "gatk": "4.6.2.0",
+    "fastqc": "0.12.1",
+    "fastp": "1.3.7",
+    "multiqc": "1.30",
+    "hisat2": "2.2.3",
+    "featureCounts": "2.1.1"
+  }
+}
