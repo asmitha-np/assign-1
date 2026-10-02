@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=w2-persample
+#SBATCH --job-name=w3-persample
 #SBATCH --array=1-8
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=16G
@@ -28,9 +28,6 @@ fi
 
 source "${SLURM_SUBMIT_DIR}/conf/slurm.env"
 
-module load miniconda3/25.9.1
-source activate "${CONDA_ENV}"
-
 # Pass the CPUs allocated by Slurm to the pipeline.
 export THREADS="${SLURM_CPUS_PER_TASK}"
 export REF REGION
@@ -52,7 +49,16 @@ SAMPLE=$(awk -F, -v n="${SLURM_ARRAY_TASK_ID}" \
 
 echo "task ${SLURM_ARRAY_TASK_ID} on $(hostname): ${SAMPLE}, ${SLURM_CPUS_PER_TASK} cores"
 
-bash "${PIPELINE_DIR}/run_sample.sh" \
+apptainer exec --cleanenv \
+    --bind /courses/BINF6610.202710,/scratch/${USER} \
+    --env THREADS="${THREADS}" \
+    --env TMPDIR="${TMPDIR}" \
+    --env SLURM_JOB_ID="${SLURM_JOB_ID}" \
+    --env SLURM_CPUS_PER_TASK="${SLURM_CPUS_PER_TASK}" \
+    --env REF="${REF}" \
+    --env REGION="${REGION}" \
+    "${SIF}" \
+    bash "${PIPELINE_DIR}/run_sample.sh" \
     "${SHEET}" \
     "${RUN_ROOT}/run" \
     "${SAMPLE}" \

@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=w2-cohort
+#SBATCH --job-name=w3-cohort
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=4G
 #SBATCH --time=01:00:00
@@ -16,9 +16,6 @@ fi
 
 source "${SLURM_SUBMIT_DIR}/conf/slurm.env"
 
-module load miniconda3/25.9.1
-source activate "${CONDA_ENV}"
-
 export THREADS="${SLURM_CPUS_PER_TASK}"
 export REF REGION
 
@@ -28,7 +25,16 @@ trap 'rm -rf "${TMPDIR}"' EXIT
 
 echo "cohort on $(hostname), ${SLURM_CPUS_PER_TASK} cores"
 
-bash "${PIPELINE_DIR}/run_pipeline.sh" \
+apptainer exec --cleanenv \
+    --bind /courses/BINF6610.202710,/scratch/${USER} \
+    --env THREADS="${THREADS}" \
+    --env TMPDIR="${TMPDIR}" \
+    --env SLURM_JOB_ID="${SLURM_JOB_ID}" \
+    --env SLURM_CPUS_PER_TASK="${SLURM_CPUS_PER_TASK}" \
+    --env REF="${REF}" \
+    --env REGION="${REGION}" \
+    "${SIF}" \
+    bash "${PIPELINE_DIR}/run_pipeline.sh" \
     "${SHEET}" \
     "${RUN_ROOT}/run" \
     publish merge
