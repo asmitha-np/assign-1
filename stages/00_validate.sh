@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
 # Stage 0 — validate the samplesheet and FASTQ inputs.
 
