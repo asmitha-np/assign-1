@@ -83,5 +83,41 @@ While checking the container version, the Docker image showed that MultiQC 1.35 
 ## 2. Scratch was not visible in an interactive Apptainer command without an explicit bind
 I tried to access files under `/scratch/${USER}` without explicitly binding the scratch directory into the container and tried to do a manual container check. It did not work, as the expected scratch path was not available from that container invocation. I repeated the same with explicit bind and it worked. The final Slurm script retains explicit bind mounts for the course data and scratch locations instead of relying on host paths. 
 
-## 3. Deliberate failure experiments - running out of time
+## 3. Deliberate failure experiments - running out of time: Experriment 1
 The four deliberate failure experiments required for Assignment 3 will be documented below when they are performed. The unpinned-image rebuild experiment was started on October 2 at approximately 6:00 AM. Its second `--pull --no-cache` build will be performed later the same day because the assignment deadline does not allow a full 24-hour interval.
+
+## 4. Experiment 2: tried removing --bind
+Connecting to `##2`, I made a temporary copy of the per-sample Slurm script and removed the --bind line. I submitted only one sample as job 10759083. The job failed after 7 seconds with exit code 1. The log repeatedly showed:
+
+mkdir: cannot create directory '/scratch': Read-only file system
+
+Without explicitly binding the host scratch directory, the pipeline could not create its output directories under /scratch. This showed why the final containerized jobs need the explicit bind for the course and scratch paths.
+
+## 5. Experiment 3: tried removing `$THREADS`
+I made another temporary copy of the per-sample script and removed --env THREADS="${THREADS}", and requested 4 CPUs from Slurm. The job log reported that the task had 4 cores, but the BWA log showed:
+
+[main] CMD: bwa mem -t 1 ...
+
+Although Slurm allocated 4 CPUs, BWA used only one thread when THREADS was not explicitly forwarded into the container. The test job later reached HaplotypeCaller and was cancelled at the 20-minute Slurm time limit. This showed that requesting CPUs from Slurm alone does not make the pipeline use them inside the container.
+
+## 6. Experiment 4: tried pulling ARM64 image on an AMD64 host
+I ran:
+apptainer pull --arch arm64 arm.sif docker://ubuntu:24.04
+
+The ARM64 image pulled successfully and a SIF file was created. I then tried:
+
+apptainer exec /tmp/arm.sif uname -m
+
+The error I got:
+The command failed with:
+FATAL: While checking container encryption: could not open image /tmp/arm.sif: the image's architecture (arm64) could not run on the host's (amd64)
+
+Apptainer did not to execute it and reported that the image architecture (arm64) could not run on the host architecture (amd64). This makes it clear why a separate pipeline is needed for Docker image explicitly for linux/amd64.
+
+## 7. Experiment 1: unpinned rebuild after 11 hours
+I created a temporary Dockerfile using an unpinned base image (`FROM ubuntu`) and installed curl without specifying a version (`apt-get install -y curl`). I built it first at approximately 5:45 AM and repeated the experiment at approximately 4:40 PM, about 11 hours later, using:
+docker build --pull --no-cache --platform linux/amd64 -t a3-unpinned:second .
+
+The second build succeeded. The `ubuntu:latest` base still resolved to the same digest, `sha256:3595d7fc4286a33fad0fd853a4063e654287a9c3787437d7937c94ca3f7a804e`. I generated package lists from both images using `dpkg-query -W` and compared them with `diff`. The diff produced no output, meaning the installed package versions did not change during this test window.
+
+Even though no version got changed during these  ~11 hours, using `ubuntu:latest` and installing packages without version pins does not guarantee that a future rebuild will resolve to the same base image and package versions. For the actual pipeline image, I used a fixed micromamba base. I pinned the required bioinformatics tool versions and recorded the pushed image digest in IMAGE.md so the exact image can be retrieved again.

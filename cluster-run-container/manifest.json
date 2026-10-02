@@ -1,0 +1,20 @@
+{
+  "run_finished": "2026-10-02T11:05:16Z",
+  "samplesheet": "/courses/BINF6610.202710/data/samplesheet-variant8.csv",
+  "reference": "/courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa",
+  "region": "chr20:1-10000000",
+  "git_sha": "b0165f5cf64cd59312676436dafe711c41a114f9",
+  "host": "c3014",
+  "slurm_job_id": "10757979",
+  "slurm_cpus": "2",
+  "container": "/scratch/nagajothipurushota.a/containers/variant-call.sif",
+  "tools": {
+    "bwa": "0.7.19-r1273",
+    "samtools": "1.24",
+    "bcftools": "1.24",
+    "gatk": "4.6.2.0",
+    "fastqc": "0.12.1",
+    "fastp": "1.3.7",
+    "multiqc": "1.30"
+  }
+}
