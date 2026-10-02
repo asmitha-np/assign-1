@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=w2-persample
 #SBATCH --array=1-8
-#SBATCH --cpus-per-task=8
+#SBATCH --cpus-per-task=4
 #SBATCH --mem=16G
 #SBATCH --time=00:20:00
 #SBATCH --output=logs/persample_%A_%a.out
