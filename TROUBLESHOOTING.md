@@ -121,3 +121,16 @@ docker build --pull --no-cache --platform linux/amd64 -t a3-unpinned:second .
 The second build succeeded. The `ubuntu:latest` base still resolved to the same digest, `sha256:3595d7fc4286a33fad0fd853a4063e654287a9c3787437d7937c94ca3f7a804e`. I generated package lists from both images using `dpkg-query -W` and compared them with `diff`. The diff produced no output, meaning the installed package versions did not change during this test window.
 
 Even though no version got changed during these  ~11 hours, using `ubuntu:latest` and installing packages without version pins does not guarantee that a future rebuild will resolve to the same base image and package versions. For the actual pipeline image, I used a fixed micromamba base. I pinned the required bioinformatics tool versions and recorded the pushed image digest in IMAGE.md so the exact image can be retrieved again.
+
+# ASSIGNMENT - 4
+
+## 1. Understanding queue versus value channel
+While testing stage 3, I changed the reference input in main.nf from ref to channel.fromPath(params.ref), because I wanted to understand how nextflow handles queue channel when compare with value channel.
+
+So, the smoke dataset had 3 samples. Before the change it completed all 3/3 tasks. After changing it to a queue channel, it reported 1 of 1, cached:1, even though fastp completed all 3/3 tasks. There was no error here, but the only one sample made it to stage 3.
+
+I restored the original value channel `BWA_MEM(FASTP.out.reads, ref, ref_index)` and reran the workflow using -resume and BWA-MEM returned 3 of 3, cached:3.
+
+By doing this, I learnt that queue channel containing one reference file supplies that file to only one task, whereas a value channel is resuable and allows all three sample tasks to access the same reference. I also learned that a nextflow run can finsh successfully even only 1 sample is processed. Instead of relying on the successfull completion, check counts is also important to ensure whether all the sample were processed.
+
+

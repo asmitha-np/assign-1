@@ -3,6 +3,9 @@ nextflow.enable.dsl = 2
 include { VALIDATE } from './modules/validate'
 include { FASTQC } from './modules/fastqc'
 include { FASTP } from './modules/fastp'
+include { BWA_MEM} from './modules/bwa_mem'
+include { MARKDUPLICATES } from './modules/markduplicates'
+include { HAPLOTYPECALLER } from './modules/haplotypecaller'
 
 workflow {
     sheet = file(params.samplesheet)
@@ -42,4 +45,14 @@ workflow {
 
     FASTQC(ch_checked)
     FASTP(ch_checked)
+    BWA_MEM(FASTP.out.reads, ref, ref_index)
+    MARKDUPLICATES(BWA_MEM.out.sam)
+
+    HAPLOTYPECALLER(
+	MARKDUPLICATES.out.bam,
+	ref,
+	ref_index,
+	ref_dict,
+	params.region
+   )
 }
