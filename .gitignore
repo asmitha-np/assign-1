@@ -1,2 +1,9 @@
 .DS_Store
 results/
+
+# Assignment 4 - Nextflow
+work/
+.nextflow/
+.nextflow.log*
+results/
+nf-head-*.out
