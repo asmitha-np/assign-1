@@ -1,6 +1,8 @@
 nextflow.enable.dsl = 2
 
 include { VALIDATE } from './modules/validate'
+include { FASTQC } from './modules/fastqc'
+include { FASTP } from './modules/fastp'
 
 workflow {
     sheet = file(params.samplesheet)
@@ -37,4 +39,7 @@ workflow {
     ch_checked = ch_samples
         .combine(VALIDATE.out.sheet)
         .map { meta, reads, _validated -> [meta, reads] }
+
+    FASTQC(ch_checked)
+    FASTP(ch_checked)
 }
