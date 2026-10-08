@@ -6,6 +6,8 @@ include { FASTP } from './modules/fastp'
 include { BWA_MEM} from './modules/bwa_mem'
 include { MARKDUPLICATES } from './modules/markduplicates'
 include { HAPLOTYPECALLER } from './modules/haplotypecaller'
+include { JOINT_GENOTYPE } from './modules/joint_genotype'
+include { FILTER } from './modules/filter'
 
 workflow {
     sheet = file(params.samplesheet)
@@ -54,5 +56,25 @@ workflow {
 	ref_index,
 	ref_dict,
 	params.region
-   )
+    )
+
+    ch_gvcfs = HAPLOTYPECALLER.out.gvcf.map { meta, gvcf, tbi -> gvcf }.collect()
+    ch_tbis = HAPLOTYPECALLER.out.gvcf.map { meta, gvcf, tbi -> tbi }.collect()
+
+    JOINT_GENOTYPE(
+    	ch_gvcfs,
+    	ch_tbis,
+    	ref,
+    	ref_index,
+    	ref_dict,
+    	params.region
+    )
+    
+    FILTER(
+    	JOINT_GENOTYPE.out.vcf,
+   	JOINT_GENOTYPE.out.tbi,
+    	ref,
+    	ref_index,
+    	ref_dict
+    )
 }

@@ -133,4 +133,12 @@ I restored the original value channel `BWA_MEM(FASTP.out.reads, ref, ref_index)`
 
 By doing this, I learnt that queue channel containing one reference file supplies that file to only one task, whereas a value channel is resuable and allows all three sample tasks to access the same reference. I also learned that a nextflow run can finsh successfully even only 1 sample is processed. Instead of relying on the successfull completion, check counts is also important to ensure whether all the sample were processed.
 
+## 2. Missing bash $ escape in nextflow
+I tested stage 3 again and removed the backslach before the $ in `records=\$(samtools view -c ${meta.id}.sam) to understand how nextflow handles bash commands inside a script block.
 
+After runnign the smoke dataset, BWA-MEM failed with exit status 2. I checked the failed task's work directory and found that `/command.sh` contained `records=smoke_03samtools view -c smoke_03.sam)` instead of the bash command. The `.command.err` file reported syntax error near the unexpected `)`. I also checked `.command.run` and confirmed that Nextflow launched the task through Docker and executed `.command.sh` using `/bin/bash -euo pipefail.
+
+I restored the backslash before $ and reran the pipeline. All 3 BWA-MEM tasks were completed successfully from the cache nad MARKDUPLICATES and HAPLOTYPECALLER stages were also completed.
+
+From this I better understood that $ need to be escaped inside the nextflow script blocks when they are meant for bash and not nextflow. I also understood how `.command.sh`, `.command.err` and `.command.run` help identify whether a failure came from generated command or task execution.
+  
