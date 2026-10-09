@@ -1,0 +1,21 @@
+task_id	name	status	exit	container	native_id	realtime	%cpu	peak_rss
+1	VALIDATE	CACHED	0	community.wave.seqera.io/library/coreutils_gawk_gzip:7c58ccc2f9ca6bcc	35900	4s	37.6%	13.7 MB
+2	FASTP (smoke_01)	CACHED	0	community.wave.seqera.io/library/fastp:1.3.7--075357a9d5c82494	36406	1.9s	175.4%	411.2 MB
+3	FASTP (smoke_02)	CACHED	0	community.wave.seqera.io/library/fastp:1.3.7--075357a9d5c82494	36407	1.9s	177.6%	465.2 MB
+7	FASTQC (smoke_03)	CACHED	0	quay.io/biocontainers/fastqc:0.12.1--hdfd78af_0	36194	5s	127.4%	252.7 MB
+4	FASTP (smoke_03)	CACHED	0	community.wave.seqera.io/library/fastp:1.3.7--075357a9d5c82494	36419	5.5s	102.3%	76.3 MB
+5	FASTQC (smoke_01)	CACHED	0	quay.io/biocontainers/fastqc:0.12.1--hdfd78af_0	36201	11s	103.7%	294.7 MB
+6	FASTQC (smoke_02)	CACHED	0	quay.io/biocontainers/fastqc:0.12.1--hdfd78af_0	36188	10s	118.3%	324.8 MB
+9	BWA_MEM (smoke_02)	CACHED	0	community.wave.seqera.io/library/bwa_samtools:22527ddb3cc80fb3	36634	9.9s	99.7%	108.8 MB
+8	BWA_MEM (smoke_01)	CACHED	0	community.wave.seqera.io/library/bwa_samtools:22527ddb3cc80fb3	36633	9.9s	100.1%	108.4 MB
+10	BWA_MEM (smoke_03)	CACHED	0	community.wave.seqera.io/library/bwa_samtools:22527ddb3cc80fb3	36642	3.4s	92.4%	47.6 MB
+11	MULTIQC	CACHED	0	quay.io/biocontainers/multiqc:1.35--pyhdfd78af_2	42449	3.2s	134.4%	323.4 MB
+14	MARKDUPLICATES (smoke_03)	CACHED	0	community.wave.seqera.io/library/gatk4_samtools_bcftools:1adede7d418fb46b	37021	7.1s	151.4%	542.9 MB
+12	MARKDUPLICATES (smoke_02)	CACHED	0	community.wave.seqera.io/library/gatk4_samtools_bcftools:1adede7d418fb46b	37015	8.5s	164.6%	646.4 MB
+13	MARKDUPLICATES (smoke_01)	CACHED	0	community.wave.seqera.io/library/gatk4_samtools_bcftools:1adede7d418fb46b	37029	8.6s	168.6%	672.3 MB
+15	HAPLOTYPECALLER (smoke_03)	CACHED	0	community.wave.seqera.io/library/gatk4_samtools_bcftools:1adede7d418fb46b	37225	27.5s	167.3%	533 MB
+16	HAPLOTYPECALLER (smoke_02)	CACHED	0	community.wave.seqera.io/library/gatk4_samtools_bcftools:1adede7d418fb46b	37237	35.4s	158.2%	511.9 MB
+17	HAPLOTYPECALLER (smoke_01)	CACHED	0	community.wave.seqera.io/library/gatk4_samtools_bcftools:1adede7d418fb46b	37223	36.3s	161.4%	582.2 MB
+18	JOINT_GENOTYPE	CACHED	0	community.wave.seqera.io/library/gatk4_samtools_bcftools:1adede7d418fb46b	41819	33.1s	113.2%	882.3 MB
+19	FILTER	CACHED	0	community.wave.seqera.io/library/gatk4_samtools_bcftools:1adede7d418fb46b	42053	3.8s	193.8%	381.3 MB
+20	PUBLISH	COMPLETED	0	community.wave.seqera.io/library/coreutils_gawk_gzip:7c58ccc2f9ca6bcc	43018	495ms	115.5%	6.6 MB

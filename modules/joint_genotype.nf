@@ -28,6 +28,7 @@ process JOINT_GENOTYPE {
         --sample-name-map sample_map.txt \
         --genomicsdb-workspace-path genomicsdb \
         -L ${region} \
+        --genomicsdb-shared-posixfs-optimizations true \
         2> genomicsdbimport.log
 
     test -d genomicsdb

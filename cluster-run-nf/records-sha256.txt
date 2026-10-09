@@ -1,0 +1,7 @@
+Assignment 3 (Bash pipeline), complete VCF records:
+25bb5ce170c907442da0f60349b186b8bd913e7568a9acd949d709959af415a5
+
+Assignment 4 (Nextflow pipeline), complete VCF records:
+3ff3081f3712ea3a300ff8e6443098b701551d07f0360291f004bbb0fd0945d6
+
+The complete record checksums differ because some numerical fields, including QUAL, DP, QD, and sample-level genotype values, differ between the runs. Both files contain 36,853 records, and their CHROM, POS, REF, and ALT values match in the same order. The exact cause of the numerical differences has not been determined.
