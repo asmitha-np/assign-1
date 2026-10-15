@@ -52,7 +52,7 @@ while IFS=, read -r id cond rep lt r1 r2; do
         continue
     fi
 
-    r1=$(basename "$r1")
+    [[ "$r1" = /* ]] || r1="$(dirname "$SHEET")/$r1"
 
     if [[ ! -s "$r1" ]]; then
         log "$id: R1 missing or empty: $r1"
@@ -67,7 +67,7 @@ while IFS=, read -r id cond rep lt r1 r2; do
             log "$id: paired library is missing R2"
             problems=$((problems + 1))
         else
-            r2=$(basename "$r2")
+            [[ "$r2" = /* ]] || r2="$(dirname "$SHEET")/$r2"
 
             if [[ ! -s "$r2" ]]; then
                 log "$id: R2 missing or empty: $r2"
