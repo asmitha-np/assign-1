@@ -1,0 +1,1017 @@
+Using profile profiles/explorer for setting default command line arguments.
+
+SNAKEMAKE
+=========
+  Date: 2026-10-16 10:29:06
+  Workflow ID: 86c5d7ba-f925-4496-afca-731dd3dbeb70
+  Platform: Linux-5.14.0-362.13.1.el9_3.x86_64-x86_64-with-glibc2.34
+  Host: c0584
+  User: nagajothipurushota.a
+  Snakemake version: 9.27.0
+  Python version: 3.14.8 | packaged by conda-forge | (main, Oct 12 2026, 17:35:27) [GCC 15.3.0]
+  Command: /scratch/nagajothipurushota.a/snakemake-a5/bin/snakemake --profile profiles/explorer --configfile config.yaml profiles/explorer/platform.yaml --config samplesheet=/courses/BINF6610.202710/data/samplesheet-variant8.csv ref=/courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa region=chr20:1-10000000 outdir=results
+  Snakefile: /home/nagajothipurushota.a/assign-1-a5/Snakefile
+  Base directory: /home/nagajothipurushota.a/assign-1-a5
+  Run directory: /home/nagajothipurushota.a/assign-1-a5
+  Working directory: /home/nagajothipurushota.a/assign-1-a5
+  Config file(s): [PosixPath('/home/nagajothipurushota.a/assign-1-a5/config.yaml'), PosixPath('/home/nagajothipurushota.a/assign-1-a5/profiles/explorer/platform.yaml')]
+  Config MD5: 7ca8633d42ad3571369e4c12e7b79180
+
+Building DAG of jobs...
+You are running snakemake in a SLURM job context. This is not recommended, as it may lead to unexpected behavior. If possible, please run Snakemake directly on the login node.
+SLURM run ID: 2ac6ff71-c7bc-4eb3-a991-d7a015436a1c
+MinJobAge 300s (>= 120s). 'squeue' should work reliably for status queries.
+Using shell: /usr/bin/bash
+Provided remote nodes: 40
+Job stats:
+job                count
+---------------  -------
+validate               1
+fastp_paired           6
+fastp_single           2
+fastqc                 8
+bwa_mem_paired         6
+bwa_mem_single         2
+markduplicates         8
+haplotypecaller        8
+multiqc                1
+joint_genotype         1
+filter_variants        1
+publish                1
+all                    1
+total                 46
+
+Select jobs to execute...
+Execute 1 jobs...
+
+[Fri Oct 16 10:29:09 2026]
+rule validate:
+    input: /courses/BINF6610.202710/data/samplesheet-variant8.csv, /courses/BINF6610.202710/data/fastq-variant/NA12878_R1.fastq.gz, /courses/BINF6610.202710/data/fastq-variant/NA12878_R2.fastq.gz, /courses/BINF6610.202710/data/fastq-variant/NA12891_R1.fastq.gz, /courses/BINF6610.202710/data/fastq-variant/NA12891_R2.fastq.gz, /courses/BINF6610.202710/data/fastq-variant/NA12892_R1.fastq.gz, /courses/BINF6610.202710/data/fastq-variant/NA07357_R1.fastq.gz, /courses/BINF6610.202710/data/fastq-variant/NA07357_R2.fastq.gz, /courses/BINF6610.202710/data/fastq-variant/NA12003_R1.fastq.gz, /courses/BINF6610.202710/data/fastq-variant/NA10851_R1.fastq.gz, /courses/BINF6610.202710/data/fastq-variant/NA10851_R2.fastq.gz, /courses/BINF6610.202710/data/fastq-variant/NA12813_R1.fastq.gz, /courses/BINF6610.202710/data/fastq-variant/NA12813_R2.fastq.gz, /courses/BINF6610.202710/data/fastq-variant/NA12873_R1.fastq.gz, /courses/BINF6610.202710/data/fastq-variant/NA12873_R2.fastq.gz, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.fai, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.amb, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.ann, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.bwt, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.pac, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.sa, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.dict
+    output: work/validate/samplesheet.csv
+    log: logs/validate.log
+    jobid: 7
+    reason: Missing output files: work/validate/samplesheet.csv
+    resources: tmpdir=<TBD>, disk_mb=19601, disk=19.6 GB, disk_mib=18693, mem_mb=8000, mem=8 GB, mem_mib=7630, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        (bash /home/nagajothipurushota.a/assign-1-a5/bin/validate_samplesheet.sh /courses/BINF6610.202710/data/samplesheet-variant8.csv /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa &&
+         cp /courses/BINF6610.202710/data/samplesheet-variant8.csv work/validate/samplesheet.csv) 2> logs/validate.log
+        
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+Job 7 has been submitted with SLURM jobid 11134671 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_validate/11134671.log).
+[Fri Oct 16 10:30:39 2026]
+Finished jobid: 7 (Rule: validate)
+1 of 46 steps (2%) done
+Select jobs to execute...
+Execute 16 jobs...
+
+[Fri Oct 16 10:30:39 2026]
+rule fastqc:
+    input: work/validate/samplesheet.csv, /courses/BINF6610.202710/data/fastq-variant/NA12891_R1.fastq.gz, /courses/BINF6610.202710/data/fastq-variant/NA12891_R2.fastq.gz
+    output: work/fastqc/NA12891.done
+    log: logs/fastqc/NA12891.log
+    jobid: 38
+    reason: Missing output files: work/fastqc/NA12891.done; Input files updated by another job: work/validate/samplesheet.csv
+    wildcards: sample=NA12891
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=1000, disk=1 GB, disk_mib=954, mem_mb=1000, mem=1 GB, mem_mib=954, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        mkdir -p work/fastqc
+        fastqc --threads 2 --outdir work/fastqc /courses/BINF6610.202710/data/fastq-variant/NA12891_R1.fastq.gz /courses/BINF6610.202710/data/fastq-variant/NA12891_R2.fastq.gz > logs/fastqc/NA12891.log 2>&1
+        touch work/fastqc/NA12891.done
+        
+
+[Fri Oct 16 10:30:39 2026]
+rule fastqc:
+    input: work/validate/samplesheet.csv, /courses/BINF6610.202710/data/fastq-variant/NA12892_R1.fastq.gz
+    output: work/fastqc/NA12892.done
+    log: logs/fastqc/NA12892.log
+    jobid: 39
+    reason: Missing output files: work/fastqc/NA12892.done; Input files updated by another job: work/validate/samplesheet.csv
+    wildcards: sample=NA12892
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=1000, disk=1 GB, disk_mib=954, mem_mb=1000, mem=1 GB, mem_mib=954, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        mkdir -p work/fastqc
+        fastqc --threads 2 --outdir work/fastqc /courses/BINF6610.202710/data/fastq-variant/NA12892_R1.fastq.gz > logs/fastqc/NA12892.log 2>&1
+        touch work/fastqc/NA12892.done
+        
+
+[Fri Oct 16 10:30:39 2026]
+rule fastqc:
+    input: work/validate/samplesheet.csv, /courses/BINF6610.202710/data/fastq-variant/NA10851_R1.fastq.gz, /courses/BINF6610.202710/data/fastq-variant/NA10851_R2.fastq.gz
+    output: work/fastqc/NA10851.done
+    log: logs/fastqc/NA10851.log
+    jobid: 42
+    reason: Missing output files: work/fastqc/NA10851.done; Input files updated by another job: work/validate/samplesheet.csv
+    wildcards: sample=NA10851
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=1000, disk=1 GB, disk_mib=954, mem_mb=1000, mem=1 GB, mem_mib=954, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        mkdir -p work/fastqc
+        fastqc --threads 2 --outdir work/fastqc /courses/BINF6610.202710/data/fastq-variant/NA10851_R1.fastq.gz /courses/BINF6610.202710/data/fastq-variant/NA10851_R2.fastq.gz > logs/fastqc/NA10851.log 2>&1
+        touch work/fastqc/NA10851.done
+        
+
+[Fri Oct 16 10:30:39 2026]
+rule fastqc:
+    input: work/validate/samplesheet.csv, /courses/BINF6610.202710/data/fastq-variant/NA07357_R1.fastq.gz, /courses/BINF6610.202710/data/fastq-variant/NA07357_R2.fastq.gz
+    output: work/fastqc/NA07357.done
+    log: logs/fastqc/NA07357.log
+    jobid: 40
+    reason: Missing output files: work/fastqc/NA07357.done; Input files updated by another job: work/validate/samplesheet.csv
+    wildcards: sample=NA07357
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=1000, disk=1 GB, disk_mib=954, mem_mb=1000, mem=1 GB, mem_mib=954, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        mkdir -p work/fastqc
+        fastqc --threads 2 --outdir work/fastqc /courses/BINF6610.202710/data/fastq-variant/NA07357_R1.fastq.gz /courses/BINF6610.202710/data/fastq-variant/NA07357_R2.fastq.gz > logs/fastqc/NA07357.log 2>&1
+        touch work/fastqc/NA07357.done
+        
+
+[Fri Oct 16 10:30:39 2026]
+rule fastqc:
+    input: work/validate/samplesheet.csv, /courses/BINF6610.202710/data/fastq-variant/NA12003_R1.fastq.gz
+    output: work/fastqc/NA12003.done
+    log: logs/fastqc/NA12003.log
+    jobid: 41
+    reason: Missing output files: work/fastqc/NA12003.done; Input files updated by another job: work/validate/samplesheet.csv
+    wildcards: sample=NA12003
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=1000, disk=1 GB, disk_mib=954, mem_mb=1000, mem=1 GB, mem_mib=954, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        mkdir -p work/fastqc
+        fastqc --threads 2 --outdir work/fastqc /courses/BINF6610.202710/data/fastq-variant/NA12003_R1.fastq.gz > logs/fastqc/NA12003.log 2>&1
+        touch work/fastqc/NA12003.done
+        
+
+[Fri Oct 16 10:30:39 2026]
+rule fastqc:
+    input: work/validate/samplesheet.csv, /courses/BINF6610.202710/data/fastq-variant/NA12878_R1.fastq.gz, /courses/BINF6610.202710/data/fastq-variant/NA12878_R2.fastq.gz
+    output: work/fastqc/NA12878.done
+    log: logs/fastqc/NA12878.log
+    jobid: 37
+    reason: Missing output files: work/fastqc/NA12878.done; Input files updated by another job: work/validate/samplesheet.csv
+    wildcards: sample=NA12878
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=1000, disk=1 GB, disk_mib=954, mem_mb=1000, mem=1 GB, mem_mib=954, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        mkdir -p work/fastqc
+        fastqc --threads 2 --outdir work/fastqc /courses/BINF6610.202710/data/fastq-variant/NA12878_R1.fastq.gz /courses/BINF6610.202710/data/fastq-variant/NA12878_R2.fastq.gz > logs/fastqc/NA12878.log 2>&1
+        touch work/fastqc/NA12878.done
+        
+
+[Fri Oct 16 10:30:39 2026]
+rule fastqc:
+    input: work/validate/samplesheet.csv, /courses/BINF6610.202710/data/fastq-variant/NA12813_R1.fastq.gz, /courses/BINF6610.202710/data/fastq-variant/NA12813_R2.fastq.gz
+    output: work/fastqc/NA12813.done
+    log: logs/fastqc/NA12813.log
+    jobid: 43
+    reason: Missing output files: work/fastqc/NA12813.done; Input files updated by another job: work/validate/samplesheet.csv
+    wildcards: sample=NA12813
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=1000, disk=1 GB, disk_mib=954, mem_mb=1000, mem=1 GB, mem_mib=954, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        mkdir -p work/fastqc
+        fastqc --threads 2 --outdir work/fastqc /courses/BINF6610.202710/data/fastq-variant/NA12813_R1.fastq.gz /courses/BINF6610.202710/data/fastq-variant/NA12813_R2.fastq.gz > logs/fastqc/NA12813.log 2>&1
+        touch work/fastqc/NA12813.done
+        
+
+[Fri Oct 16 10:30:39 2026]
+rule fastqc:
+    input: work/validate/samplesheet.csv, /courses/BINF6610.202710/data/fastq-variant/NA12873_R1.fastq.gz, /courses/BINF6610.202710/data/fastq-variant/NA12873_R2.fastq.gz
+    output: work/fastqc/NA12873.done
+    log: logs/fastqc/NA12873.log
+    jobid: 44
+    reason: Missing output files: work/fastqc/NA12873.done; Input files updated by another job: work/validate/samplesheet.csv
+    wildcards: sample=NA12873
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=1000, disk=1 GB, disk_mib=954, mem_mb=1000, mem=1 GB, mem_mib=954, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        mkdir -p work/fastqc
+        fastqc --threads 2 --outdir work/fastqc /courses/BINF6610.202710/data/fastq-variant/NA12873_R1.fastq.gz /courses/BINF6610.202710/data/fastq-variant/NA12873_R2.fastq.gz > logs/fastqc/NA12873.log 2>&1
+        touch work/fastqc/NA12873.done
+        
+
+[Fri Oct 16 10:30:39 2026]
+rule fastp_paired:
+    input: work/validate/samplesheet.csv, /courses/BINF6610.202710/data/fastq-variant/NA12813_R1.fastq.gz, /courses/BINF6610.202710/data/fastq-variant/NA12813_R2.fastq.gz
+    output: work/trim/NA12813_R1.trim.fastq.gz, work/trim/NA12813_R2.trim.fastq.gz, work/trim/NA12813.fastp.json, work/trim/NA12813.fastp.html
+    log: logs/fastp/NA12813.log
+    jobid: 31
+    reason: Missing output files: work/trim/NA12813.fastp.json, work/trim/NA12813_R2.trim.fastq.gz, work/trim/NA12813_R1.trim.fastq.gz; Input files updated by another job: work/validate/samplesheet.csv
+    wildcards: sample=NA12813
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=1000, disk=1 GB, disk_mib=954, mem_mb=1000, mem=1 GB, mem_mib=954, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        fastp             -i /courses/BINF6610.202710/data/fastq-variant/NA12813_R1.fastq.gz             -I /courses/BINF6610.202710/data/fastq-variant/NA12813_R2.fastq.gz             -o work/trim/NA12813_R1.trim.fastq.gz             -O work/trim/NA12813_R2.trim.fastq.gz             -j work/trim/NA12813.fastp.json             -h work/trim/NA12813.fastp.html             -w 2             2> logs/fastp/NA12813.log
+
+        test -s work/trim/NA12813_R1.trim.fastq.gz
+        test -s work/trim/NA12813_R2.trim.fastq.gz
+        test "$(gzip -dc work/trim/NA12813_R1.trim.fastq.gz | wc -l)" -gt 0
+        
+
+[Fri Oct 16 10:30:39 2026]
+rule fastp_paired:
+    input: work/validate/samplesheet.csv, /courses/BINF6610.202710/data/fastq-variant/NA12878_R1.fastq.gz, /courses/BINF6610.202710/data/fastq-variant/NA12878_R2.fastq.gz
+    output: work/trim/NA12878_R1.trim.fastq.gz, work/trim/NA12878_R2.trim.fastq.gz, work/trim/NA12878.fastp.json, work/trim/NA12878.fastp.html
+    log: logs/fastp/NA12878.log
+    jobid: 6
+    reason: Missing output files: work/trim/NA12878_R1.trim.fastq.gz, work/trim/NA12878.fastp.json, work/trim/NA12878_R2.trim.fastq.gz; Input files updated by another job: work/validate/samplesheet.csv
+    wildcards: sample=NA12878
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=1000, disk=1 GB, disk_mib=954, mem_mb=1000, mem=1 GB, mem_mib=954, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        fastp             -i /courses/BINF6610.202710/data/fastq-variant/NA12878_R1.fastq.gz             -I /courses/BINF6610.202710/data/fastq-variant/NA12878_R2.fastq.gz             -o work/trim/NA12878_R1.trim.fastq.gz             -O work/trim/NA12878_R2.trim.fastq.gz             -j work/trim/NA12878.fastp.json             -h work/trim/NA12878.fastp.html             -w 2             2> logs/fastp/NA12878.log
+
+        test -s work/trim/NA12878_R1.trim.fastq.gz
+        test -s work/trim/NA12878_R2.trim.fastq.gz
+        test "$(gzip -dc work/trim/NA12878_R1.trim.fastq.gz | wc -l)" -gt 0
+        
+
+[Fri Oct 16 10:30:39 2026]
+rule fastp_paired:
+    input: work/validate/samplesheet.csv, /courses/BINF6610.202710/data/fastq-variant/NA12873_R1.fastq.gz, /courses/BINF6610.202710/data/fastq-variant/NA12873_R2.fastq.gz
+    output: work/trim/NA12873_R1.trim.fastq.gz, work/trim/NA12873_R2.trim.fastq.gz, work/trim/NA12873.fastp.json, work/trim/NA12873.fastp.html
+    log: logs/fastp/NA12873.log
+    jobid: 35
+    reason: Missing output files: work/trim/NA12873.fastp.json, work/trim/NA12873_R1.trim.fastq.gz, work/trim/NA12873_R2.trim.fastq.gz; Input files updated by another job: work/validate/samplesheet.csv
+    wildcards: sample=NA12873
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=1000, disk=1 GB, disk_mib=954, mem_mb=1000, mem=1 GB, mem_mib=954, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        fastp             -i /courses/BINF6610.202710/data/fastq-variant/NA12873_R1.fastq.gz             -I /courses/BINF6610.202710/data/fastq-variant/NA12873_R2.fastq.gz             -o work/trim/NA12873_R1.trim.fastq.gz             -O work/trim/NA12873_R2.trim.fastq.gz             -j work/trim/NA12873.fastp.json             -h work/trim/NA12873.fastp.html             -w 2             2> logs/fastp/NA12873.log
+
+        test -s work/trim/NA12873_R1.trim.fastq.gz
+        test -s work/trim/NA12873_R2.trim.fastq.gz
+        test "$(gzip -dc work/trim/NA12873_R1.trim.fastq.gz | wc -l)" -gt 0
+        
+
+[Fri Oct 16 10:30:39 2026]
+rule fastp_paired:
+    input: work/validate/samplesheet.csv, /courses/BINF6610.202710/data/fastq-variant/NA07357_R1.fastq.gz, /courses/BINF6610.202710/data/fastq-variant/NA07357_R2.fastq.gz
+    output: work/trim/NA07357_R1.trim.fastq.gz, work/trim/NA07357_R2.trim.fastq.gz, work/trim/NA07357.fastp.json, work/trim/NA07357.fastp.html
+    log: logs/fastp/NA07357.log
+    jobid: 19
+    reason: Missing output files: work/trim/NA07357.fastp.json, work/trim/NA07357_R2.trim.fastq.gz, work/trim/NA07357_R1.trim.fastq.gz; Input files updated by another job: work/validate/samplesheet.csv
+    wildcards: sample=NA07357
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=1000, disk=1 GB, disk_mib=954, mem_mb=1000, mem=1 GB, mem_mib=954, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        fastp             -i /courses/BINF6610.202710/data/fastq-variant/NA07357_R1.fastq.gz             -I /courses/BINF6610.202710/data/fastq-variant/NA07357_R2.fastq.gz             -o work/trim/NA07357_R1.trim.fastq.gz             -O work/trim/NA07357_R2.trim.fastq.gz             -j work/trim/NA07357.fastp.json             -h work/trim/NA07357.fastp.html             -w 2             2> logs/fastp/NA07357.log
+
+        test -s work/trim/NA07357_R1.trim.fastq.gz
+        test -s work/trim/NA07357_R2.trim.fastq.gz
+        test "$(gzip -dc work/trim/NA07357_R1.trim.fastq.gz | wc -l)" -gt 0
+        
+
+[Fri Oct 16 10:30:39 2026]
+rule fastp_paired:
+    input: work/validate/samplesheet.csv, /courses/BINF6610.202710/data/fastq-variant/NA10851_R1.fastq.gz, /courses/BINF6610.202710/data/fastq-variant/NA10851_R2.fastq.gz
+    output: work/trim/NA10851_R1.trim.fastq.gz, work/trim/NA10851_R2.trim.fastq.gz, work/trim/NA10851.fastp.json, work/trim/NA10851.fastp.html
+    log: logs/fastp/NA10851.log
+    jobid: 27
+    reason: Missing output files: work/trim/NA10851.fastp.json, work/trim/NA10851_R2.trim.fastq.gz, work/trim/NA10851_R1.trim.fastq.gz; Input files updated by another job: work/validate/samplesheet.csv
+    wildcards: sample=NA10851
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=1000, disk=1 GB, disk_mib=954, mem_mb=1000, mem=1 GB, mem_mib=954, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        fastp             -i /courses/BINF6610.202710/data/fastq-variant/NA10851_R1.fastq.gz             -I /courses/BINF6610.202710/data/fastq-variant/NA10851_R2.fastq.gz             -o work/trim/NA10851_R1.trim.fastq.gz             -O work/trim/NA10851_R2.trim.fastq.gz             -j work/trim/NA10851.fastp.json             -h work/trim/NA10851.fastp.html             -w 2             2> logs/fastp/NA10851.log
+
+        test -s work/trim/NA10851_R1.trim.fastq.gz
+        test -s work/trim/NA10851_R2.trim.fastq.gz
+        test "$(gzip -dc work/trim/NA10851_R1.trim.fastq.gz | wc -l)" -gt 0
+        
+
+[Fri Oct 16 10:30:39 2026]
+rule fastp_paired:
+    input: work/validate/samplesheet.csv, /courses/BINF6610.202710/data/fastq-variant/NA12891_R1.fastq.gz, /courses/BINF6610.202710/data/fastq-variant/NA12891_R2.fastq.gz
+    output: work/trim/NA12891_R1.trim.fastq.gz, work/trim/NA12891_R2.trim.fastq.gz, work/trim/NA12891.fastp.json, work/trim/NA12891.fastp.html
+    log: logs/fastp/NA12891.log
+    jobid: 11
+    reason: Missing output files: work/trim/NA12891_R1.trim.fastq.gz, work/trim/NA12891.fastp.json, work/trim/NA12891_R2.trim.fastq.gz; Input files updated by another job: work/validate/samplesheet.csv
+    wildcards: sample=NA12891
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=1000, disk=1 GB, disk_mib=954, mem_mb=1000, mem=1 GB, mem_mib=954, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        fastp             -i /courses/BINF6610.202710/data/fastq-variant/NA12891_R1.fastq.gz             -I /courses/BINF6610.202710/data/fastq-variant/NA12891_R2.fastq.gz             -o work/trim/NA12891_R1.trim.fastq.gz             -O work/trim/NA12891_R2.trim.fastq.gz             -j work/trim/NA12891.fastp.json             -h work/trim/NA12891.fastp.html             -w 2             2> logs/fastp/NA12891.log
+
+        test -s work/trim/NA12891_R1.trim.fastq.gz
+        test -s work/trim/NA12891_R2.trim.fastq.gz
+        test "$(gzip -dc work/trim/NA12891_R1.trim.fastq.gz | wc -l)" -gt 0
+        
+
+[Fri Oct 16 10:30:39 2026]
+rule fastp_single:
+    input: work/validate/samplesheet.csv, /courses/BINF6610.202710/data/fastq-variant/NA12003_R1.fastq.gz
+    output: work/trim/NA12003_R1.trim.fastq.gz, work/trim/NA12003.fastp.json, work/trim/NA12003.fastp.html
+    log: logs/fastp/NA12003.log
+    jobid: 23
+    reason: Missing output files: work/trim/NA12003.fastp.json, work/trim/NA12003_R1.trim.fastq.gz; Input files updated by another job: work/validate/samplesheet.csv
+    wildcards: sample=NA12003
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=1000, disk=1 GB, disk_mib=954, mem_mb=1000, mem=1 GB, mem_mib=954, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        fastp             -i /courses/BINF6610.202710/data/fastq-variant/NA12003_R1.fastq.gz             -o work/trim/NA12003_R1.trim.fastq.gz             -j work/trim/NA12003.fastp.json             -h work/trim/NA12003.fastp.html             -w 2             2> logs/fastp/NA12003.log
+
+        test -s work/trim/NA12003_R1.trim.fastq.gz
+        test "$(gzip -dc work/trim/NA12003_R1.trim.fastq.gz | wc -l)" -gt 0
+        
+
+[Fri Oct 16 10:30:39 2026]
+rule fastp_single:
+    input: work/validate/samplesheet.csv, /courses/BINF6610.202710/data/fastq-variant/NA12892_R1.fastq.gz
+    output: work/trim/NA12892_R1.trim.fastq.gz, work/trim/NA12892.fastp.json, work/trim/NA12892.fastp.html
+    log: logs/fastp/NA12892.log
+    jobid: 15
+    reason: Missing output files: work/trim/NA12892.fastp.json, work/trim/NA12892_R1.trim.fastq.gz; Input files updated by another job: work/validate/samplesheet.csv
+    wildcards: sample=NA12892
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=1000, disk=1 GB, disk_mib=954, mem_mb=1000, mem=1 GB, mem_mib=954, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        fastp             -i /courses/BINF6610.202710/data/fastq-variant/NA12892_R1.fastq.gz             -o work/trim/NA12892_R1.trim.fastq.gz             -j work/trim/NA12892.fastp.json             -h work/trim/NA12892.fastp.html             -w 2             2> logs/fastp/NA12892.log
+
+        test -s work/trim/NA12892_R1.trim.fastq.gz
+        test "$(gzip -dc work/trim/NA12892_R1.trim.fastq.gz | wc -l)" -gt 0
+        
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+Job 39 has been submitted with SLURM jobid 11134779 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_fastqc/NA12892/11134779.log).
+Job 38 has been submitted with SLURM jobid 11134780 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_fastqc/NA12891/11134780.log).
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+Job 42 has been submitted with SLURM jobid 11134782 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_fastqc/NA10851/11134782.log).
+Job 40 has been submitted with SLURM jobid 11134783 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_fastqc/NA07357/11134783.log).
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+Job 41 has been submitted with SLURM jobid 11134784 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_fastqc/NA12003/11134784.log).
+Job 37 has been submitted with SLURM jobid 11134785 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_fastqc/NA12878/11134785.log).
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+Job 44 has been submitted with SLURM jobid 11134786 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_fastqc/NA12873/11134786.log).
+Job 43 has been submitted with SLURM jobid 11134787 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_fastqc/NA12813/11134787.log).
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+Job 6 has been submitted with SLURM jobid 11134788 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_fastp_paired/NA12878/11134788.log).
+Job 31 has been submitted with SLURM jobid 11134789 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_fastp_paired/NA12813/11134789.log).
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+Job 19 has been submitted with SLURM jobid 11134790 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_fastp_paired/NA07357/11134790.log).
+Job 35 has been submitted with SLURM jobid 11134791 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_fastp_paired/NA12873/11134791.log).
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+Job 27 has been submitted with SLURM jobid 11134793 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_fastp_paired/NA10851/11134793.log).
+Job 11 has been submitted with SLURM jobid 11134794 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_fastp_paired/NA12891/11134794.log).
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+Job 15 has been submitted with SLURM jobid 11134795 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_fastp_single/NA12892/11134795.log).
+Job 23 has been submitted with SLURM jobid 11134796 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_fastp_single/NA12003/11134796.log).
+[Fri Oct 16 10:31:19 2026]
+Finished jobid: 39 (Rule: fastqc)
+2 of 46 steps (4%) done
+[Fri Oct 16 10:31:19 2026]
+Finished jobid: 38 (Rule: fastqc)
+3 of 46 steps (7%) done
+[Fri Oct 16 10:31:19 2026]
+Finished jobid: 42 (Rule: fastqc)
+4 of 46 steps (9%) done
+[Fri Oct 16 10:31:19 2026]
+Finished jobid: 40 (Rule: fastqc)
+5 of 46 steps (11%) done
+[Fri Oct 16 10:31:19 2026]
+Finished jobid: 41 (Rule: fastqc)
+6 of 46 steps (13%) done
+[Fri Oct 16 10:31:19 2026]
+Finished jobid: 37 (Rule: fastqc)
+7 of 46 steps (15%) done
+[Fri Oct 16 10:31:19 2026]
+Finished jobid: 44 (Rule: fastqc)
+8 of 46 steps (17%) done
+[Fri Oct 16 10:31:20 2026]
+Finished jobid: 6 (Rule: fastp_paired)
+9 of 46 steps (20%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Fri Oct 16 10:31:20 2026]
+rule bwa_mem_paired:
+    input: work/trim/NA12878_R1.trim.fastq.gz, work/trim/NA12878_R2.trim.fastq.gz, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.amb, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.ann, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.bwt, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.pac, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.sa
+    output: work/align/NA12878.sam
+    log: logs/bwa/NA12878.log
+    jobid: 5
+    reason: Missing output files: work/align/NA12878.sam; Input files updated by another job: work/trim/NA12878_R1.trim.fastq.gz, work/trim/NA12878_R2.trim.fastq.gz
+    wildcards: sample=NA12878
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=17305, disk=17.3 GB, disk_mib=16504, mem_mb=8000, mem=8 GB, mem_mib=7630, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        bwa mem -t 2             -R '@RG\tID:NA12878\tSM:NA12878'             /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa             work/trim/NA12878_R1.trim.fastq.gz work/trim/NA12878_R2.trim.fastq.gz             > work/align/NA12878.sam 2> logs/bwa/NA12878.log
+
+        test -s work/align/NA12878.sam
+        test "$(samtools view -c -F 4 work/align/NA12878.sam)" -gt 0
+        
+[Fri Oct 16 10:31:20 2026]
+Finished jobid: 19 (Rule: fastp_paired)
+10 of 46 steps (22%) done
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+[Fri Oct 16 10:31:20 2026]
+Finished jobid: 35 (Rule: fastp_paired)
+11 of 46 steps (24%) done
+Select jobs to execute...
+Job 5 has been submitted with SLURM jobid 11134812 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_bwa_mem_paired/NA12878/11134812.log).
+Execute 2 jobs...
+
+[Fri Oct 16 10:31:20 2026]
+rule bwa_mem_paired:
+    input: work/trim/NA07357_R1.trim.fastq.gz, work/trim/NA07357_R2.trim.fastq.gz, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.amb, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.ann, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.bwt, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.pac, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.sa
+    output: work/align/NA07357.sam
+    log: logs/bwa/NA07357.log
+    jobid: 18
+    reason: Missing output files: work/align/NA07357.sam; Input files updated by another job: work/trim/NA07357_R2.trim.fastq.gz, work/trim/NA07357_R1.trim.fastq.gz
+    wildcards: sample=NA07357
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=17278, disk=17.28 GB, disk_mib=16478, mem_mb=8000, mem=8 GB, mem_mib=7630, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        bwa mem -t 2             -R '@RG\tID:NA07357\tSM:NA07357'             /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa             work/trim/NA07357_R1.trim.fastq.gz work/trim/NA07357_R2.trim.fastq.gz             > work/align/NA07357.sam 2> logs/bwa/NA07357.log
+
+        test -s work/align/NA07357.sam
+        test "$(samtools view -c -F 4 work/align/NA07357.sam)" -gt 0
+        
+
+[Fri Oct 16 10:31:20 2026]
+rule bwa_mem_paired:
+    input: work/trim/NA12873_R1.trim.fastq.gz, work/trim/NA12873_R2.trim.fastq.gz, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.amb, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.ann, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.bwt, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.pac, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.sa
+    output: work/align/NA12873.sam
+    log: logs/bwa/NA12873.log
+    jobid: 34
+    reason: Missing output files: work/align/NA12873.sam; Input files updated by another job: work/trim/NA12873_R1.trim.fastq.gz, work/trim/NA12873_R2.trim.fastq.gz
+    wildcards: sample=NA12873
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=17399, disk=17.4 GB, disk_mib=16593, mem_mb=8000, mem=8 GB, mem_mib=7630, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        bwa mem -t 2             -R '@RG\tID:NA12873\tSM:NA12873'             /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa             work/trim/NA12873_R1.trim.fastq.gz work/trim/NA12873_R2.trim.fastq.gz             > work/align/NA12873.sam 2> logs/bwa/NA12873.log
+
+        test -s work/align/NA12873.sam
+        test "$(samtools view -c -F 4 work/align/NA12873.sam)" -gt 0
+        
+[Fri Oct 16 10:31:20 2026]
+Finished jobid: 11 (Rule: fastp_paired)
+12 of 46 steps (26%) done
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+[Fri Oct 16 10:31:20 2026]
+Finished jobid: 27 (Rule: fastp_paired)
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+13 of 46 steps (28%) done
+Select jobs to execute...
+Execute 2 jobs...
+
+[Fri Oct 16 10:31:20 2026]
+rule bwa_mem_paired:
+    input: work/trim/NA12891_R1.trim.fastq.gz, work/trim/NA12891_R2.trim.fastq.gz, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.amb, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.ann, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.bwt, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.pac, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.sa
+    output: work/align/NA12891.sam
+    log: logs/bwa/NA12891.log
+    jobid: 10
+    reason: Missing output files: work/align/NA12891.sam; Input files updated by another job: work/trim/NA12891_R1.trim.fastq.gz, work/trim/NA12891_R2.trim.fastq.gz
+    wildcards: sample=NA12891
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=17322, disk=17.32 GB, disk_mib=16520, mem_mb=8000, mem=8 GB, mem_mib=7630, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        bwa mem -t 2             -R '@RG\tID:NA12891\tSM:NA12891'             /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa             work/trim/NA12891_R1.trim.fastq.gz work/trim/NA12891_R2.trim.fastq.gz             > work/align/NA12891.sam 2> logs/bwa/NA12891.log
+
+        test -s work/align/NA12891.sam
+        test "$(samtools view -c -F 4 work/align/NA12891.sam)" -gt 0
+        
+
+[Fri Oct 16 10:31:20 2026]
+rule bwa_mem_paired:
+    input: work/trim/NA10851_R1.trim.fastq.gz, work/trim/NA10851_R2.trim.fastq.gz, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.amb, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.ann, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.bwt, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.pac, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.sa
+    output: work/align/NA10851.sam
+    log: logs/bwa/NA10851.log
+    jobid: 26
+    reason: Missing output files: work/align/NA10851.sam; Input files updated by another job: work/trim/NA10851_R1.trim.fastq.gz, work/trim/NA10851_R2.trim.fastq.gz
+    wildcards: sample=NA10851
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=17310, disk=17.31 GB, disk_mib=16509, mem_mb=8000, mem=8 GB, mem_mib=7630, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        bwa mem -t 2             -R '@RG\tID:NA10851\tSM:NA10851'             /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa             work/trim/NA10851_R1.trim.fastq.gz work/trim/NA10851_R2.trim.fastq.gz             > work/align/NA10851.sam 2> logs/bwa/NA10851.log
+
+        test -s work/align/NA10851.sam
+        test "$(samtools view -c -F 4 work/align/NA10851.sam)" -gt 0
+        
+Job 18 has been submitted with SLURM jobid 11134813 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_bwa_mem_paired/NA07357/11134813.log).
+Job 34 has been submitted with SLURM jobid 11134815 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_bwa_mem_paired/NA12873/11134815.log).
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+Job 26 has been submitted with SLURM jobid 11134816 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_bwa_mem_paired/NA10851/11134816.log).
+Job 10 has been submitted with SLURM jobid 11134817 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_bwa_mem_paired/NA12891/11134817.log).
+[Fri Oct 16 10:32:00 2026]
+Finished jobid: 43 (Rule: fastqc)
+14 of 46 steps (30%) done
+[Fri Oct 16 10:32:01 2026]
+Finished jobid: 31 (Rule: fastp_paired)
+15 of 46 steps (33%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Fri Oct 16 10:32:01 2026]
+rule bwa_mem_paired:
+    input: work/trim/NA12813_R1.trim.fastq.gz, work/trim/NA12813_R2.trim.fastq.gz, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.amb, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.ann, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.bwt, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.pac, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.sa
+    output: work/align/NA12813.sam
+    log: logs/bwa/NA12813.log
+    jobid: 30
+    reason: Missing output files: work/align/NA12813.sam; Input files updated by another job: work/trim/NA12813_R2.trim.fastq.gz, work/trim/NA12813_R1.trim.fastq.gz
+    wildcards: sample=NA12813
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=17536, disk=17.54 GB, disk_mib=16724, mem_mb=8000, mem=8 GB, mem_mib=7630, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        bwa mem -t 2             -R '@RG\tID:NA12813\tSM:NA12813'             /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa             work/trim/NA12813_R1.trim.fastq.gz work/trim/NA12813_R2.trim.fastq.gz             > work/align/NA12813.sam 2> logs/bwa/NA12813.log
+
+        test -s work/align/NA12813.sam
+        test "$(samtools view -c -F 4 work/align/NA12813.sam)" -gt 0
+        
+[Fri Oct 16 10:32:01 2026]
+Finished jobid: 15 (Rule: fastp_single)
+16 of 46 steps (35%) done
+[Fri Oct 16 10:32:01 2026]
+Finished jobid: 23 (Rule: fastp_single)
+17 of 46 steps (37%) done
+Select jobs to execute...
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+Execute 2 jobs...
+
+[Fri Oct 16 10:32:01 2026]
+rule bwa_mem_single:
+    input: work/trim/NA12003_R1.trim.fastq.gz, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.amb, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.ann, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.bwt, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.pac, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.sa
+    output: work/align/NA12003.sam
+    log: logs/bwa/NA12003.log
+    jobid: 22
+    reason: Missing output files: work/align/NA12003.sam; Input files updated by another job: work/trim/NA12003_R1.trim.fastq.gz
+    wildcards: sample=NA12003
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=17151, disk=17.15 GB, disk_mib=16357, mem_mb=8000, mem=8 GB, mem_mib=7630, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        bwa mem -t 2             -R '@RG\tID:NA12003\tSM:NA12003'             /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa             work/trim/NA12003_R1.trim.fastq.gz             > work/align/NA12003.sam 2> logs/bwa/NA12003.log
+
+        test -s work/align/NA12003.sam
+        test "$(samtools view -c -F 4 work/align/NA12003.sam)" -gt 0
+        
+
+[Fri Oct 16 10:32:01 2026]
+rule bwa_mem_single:
+    input: work/trim/NA12892_R1.trim.fastq.gz, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.amb, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.ann, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.bwt, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.pac, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.sa
+    output: work/align/NA12892.sam
+    log: logs/bwa/NA12892.log
+    jobid: 14
+    reason: Missing output files: work/align/NA12892.sam; Input files updated by another job: work/trim/NA12892_R1.trim.fastq.gz
+    wildcards: sample=NA12892
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=17135, disk=17.14 GB, disk_mib=16342, mem_mb=8000, mem=8 GB, mem_mib=7630, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        bwa mem -t 2             -R '@RG\tID:NA12892\tSM:NA12892'             /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa             work/trim/NA12892_R1.trim.fastq.gz             > work/align/NA12892.sam 2> logs/bwa/NA12892.log
+
+        test -s work/align/NA12892.sam
+        test "$(samtools view -c -F 4 work/align/NA12892.sam)" -gt 0
+        
+Job 30 has been submitted with SLURM jobid 11134829 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_bwa_mem_paired/NA12813/11134829.log).
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+Job 22 has been submitted with SLURM jobid 11134830 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_bwa_mem_single/NA12003/11134830.log).
+Job 14 has been submitted with SLURM jobid 11134831 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_bwa_mem_single/NA12892/11134831.log).
+[Fri Oct 16 10:35:42 2026]
+Finished jobid: 22 (Rule: bwa_mem_single)
+18 of 46 steps (39%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Fri Oct 16 10:35:43 2026]
+rule markduplicates:
+    input: work/align/NA12003.sam
+    output: work/bam/NA12003.dedup.bam, work/bam/NA12003.dedup.bam.bai, work/bam/NA12003_dup_metrics.txt, work/bam/NA12003_flagstat.txt
+    log: logs/markduplicates/NA12003.log
+    jobid: 21
+    reason: Missing output files: work/bam/NA12003.dedup.bam.bai, work/bam/NA12003_flagstat.txt, work/bam/NA12003.dedup.bam, work/bam/NA12003_dup_metrics.txt; Input files updated by another job: work/align/NA12003.sam
+    wildcards: sample=NA12003
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=1086, disk=1.09 GB, disk_mib=1036, mem_mb=1086, mem=1.09 GB, mem_mib=1036, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        samtools sort             -@ 2             -T work/bam/sort_NA12003             -o work/bam/NA12003.sorted.bam             work/align/NA12003.sam 2> logs/markduplicates/NA12003.log
+
+        test -s work/bam/NA12003.sorted.bam
+
+        gatk MarkDuplicates             -I work/bam/NA12003.sorted.bam             -O work/bam/NA12003.dedup.bam             -M work/bam/NA12003_dup_metrics.txt             2>> logs/markduplicates/NA12003.log
+
+        test -s work/bam/NA12003.dedup.bam
+        test -s work/bam/NA12003_dup_metrics.txt
+
+        samtools index work/bam/NA12003.dedup.bam 2>> logs/markduplicates/NA12003.log
+        test -s work/bam/NA12003.dedup.bam.bai
+
+        samtools flagstat work/bam/NA12003.dedup.bam > work/bam/NA12003_flagstat.txt
+        test -s work/bam/NA12003_flagstat.txt
+        
+[Fri Oct 16 10:35:43 2026]
+Finished jobid: 14 (Rule: bwa_mem_single)
+19 of 46 steps (41%) done
+Select jobs to execute...
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+Execute 1 jobs...
+
+[Fri Oct 16 10:35:44 2026]
+rule markduplicates:
+    input: work/align/NA12892.sam
+    output: work/bam/NA12892.dedup.bam, work/bam/NA12892.dedup.bam.bai, work/bam/NA12892_dup_metrics.txt, work/bam/NA12892_flagstat.txt
+    log: logs/markduplicates/NA12892.log
+    jobid: 13
+    reason: Missing output files: work/bam/NA12892.dedup.bam.bai, work/bam/NA12892_dup_metrics.txt, work/bam/NA12892.dedup.bam, work/bam/NA12892_flagstat.txt; Input files updated by another job: work/align/NA12892.sam
+    wildcards: sample=NA12892
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=1008, disk=1.01 GB, disk_mib=962, mem_mb=1008, mem=1.01 GB, mem_mib=962, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        samtools sort             -@ 2             -T work/bam/sort_NA12892             -o work/bam/NA12892.sorted.bam             work/align/NA12892.sam 2> logs/markduplicates/NA12892.log
+
+        test -s work/bam/NA12892.sorted.bam
+
+        gatk MarkDuplicates             -I work/bam/NA12892.sorted.bam             -O work/bam/NA12892.dedup.bam             -M work/bam/NA12892_dup_metrics.txt             2>> logs/markduplicates/NA12892.log
+
+        test -s work/bam/NA12892.dedup.bam
+        test -s work/bam/NA12892_dup_metrics.txt
+
+        samtools index work/bam/NA12892.dedup.bam 2>> logs/markduplicates/NA12892.log
+        test -s work/bam/NA12892.dedup.bam.bai
+
+        samtools flagstat work/bam/NA12892.dedup.bam > work/bam/NA12892_flagstat.txt
+        test -s work/bam/NA12892_flagstat.txt
+        
+Job 21 has been submitted with SLURM jobid 11134877 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_markduplicates/NA12003/11134877.log).
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+Job 13 has been submitted with SLURM jobid 11134878 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_markduplicates/NA12892/11134878.log).
+[Fri Oct 16 10:37:14 2026]
+Finished jobid: 18 (Rule: bwa_mem_paired)
+20 of 46 steps (43%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Fri Oct 16 10:37:14 2026]
+rule markduplicates:
+    input: work/align/NA07357.sam
+    output: work/bam/NA07357.dedup.bam, work/bam/NA07357.dedup.bam.bai, work/bam/NA07357_dup_metrics.txt, work/bam/NA07357_flagstat.txt
+    log: logs/markduplicates/NA07357.log
+    jobid: 17
+    reason: Missing output files: work/bam/NA07357.dedup.bam.bai, work/bam/NA07357.dedup.bam, work/bam/NA07357_flagstat.txt, work/bam/NA07357_dup_metrics.txt; Input files updated by another job: work/align/NA07357.sam
+    wildcards: sample=NA07357
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=1909, disk=1.91 GB, disk_mib=1821, mem_mb=1909, mem=1.91 GB, mem_mib=1821, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        samtools sort             -@ 2             -T work/bam/sort_NA07357             -o work/bam/NA07357.sorted.bam             work/align/NA07357.sam 2> logs/markduplicates/NA07357.log
+
+        test -s work/bam/NA07357.sorted.bam
+
+        gatk MarkDuplicates             -I work/bam/NA07357.sorted.bam             -O work/bam/NA07357.dedup.bam             -M work/bam/NA07357_dup_metrics.txt             2>> logs/markduplicates/NA07357.log
+
+        test -s work/bam/NA07357.dedup.bam
+        test -s work/bam/NA07357_dup_metrics.txt
+
+        samtools index work/bam/NA07357.dedup.bam 2>> logs/markduplicates/NA07357.log
+        test -s work/bam/NA07357.dedup.bam.bai
+
+        samtools flagstat work/bam/NA07357.dedup.bam > work/bam/NA07357_flagstat.txt
+        test -s work/bam/NA07357_flagstat.txt
+        
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+[Fri Oct 16 10:37:15 2026]
+Finished jobid: 21 (Rule: markduplicates)
+21 of 46 steps (46%) done
+Job 17 has been submitted with SLURM jobid 11134903 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_markduplicates/NA07357/11134903.log).
+[Fri Oct 16 10:37:15 2026]
+Finished jobid: 13 (Rule: markduplicates)
+22 of 46 steps (48%) done
+Select jobs to execute...
+Execute 2 jobs...
+
+[Fri Oct 16 10:37:15 2026]
+rule haplotypecaller:
+    input: work/bam/NA12892.dedup.bam, work/bam/NA12892.dedup.bam.bai, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.fai, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.dict
+    output: work/gvcf/NA12892.g.vcf.gz, work/gvcf/NA12892.g.vcf.gz.tbi
+    log: logs/haplotypecaller/NA12892.log
+    jobid: 12
+    reason: Missing output files: work/gvcf/NA12892.g.vcf.gz, work/gvcf/NA12892.g.vcf.gz.tbi; Input files updated by another job: work/bam/NA12892.dedup.bam.bai, work/bam/NA12892.dedup.bam
+    wildcards: sample=NA12892
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=6347, disk=6.35 GB, disk_mib=6053, mem_mb=6347, mem=6.35 GB, mem_mib=6053, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        gatk HaplotypeCaller             -R /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa             -I work/bam/NA12892.dedup.bam             -O work/gvcf/NA12892.g.vcf.gz             -L chr20:1-10000000             -ERC GVCF             --native-pair-hmm-threads 2             2> logs/haplotypecaller/NA12892.log
+
+        test -s work/gvcf/NA12892.g.vcf.gz
+        test -s work/gvcf/NA12892.g.vcf.gz.tbi
+        
+
+[Fri Oct 16 10:37:15 2026]
+rule haplotypecaller:
+    input: work/bam/NA12003.dedup.bam, work/bam/NA12003.dedup.bam.bai, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.fai, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.dict
+    output: work/gvcf/NA12003.g.vcf.gz, work/gvcf/NA12003.g.vcf.gz.tbi
+    log: logs/haplotypecaller/NA12003.log
+    jobid: 20
+    reason: Missing output files: work/gvcf/NA12003.g.vcf.gz, work/gvcf/NA12003.g.vcf.gz.tbi; Input files updated by another job: work/bam/NA12003.dedup.bam.bai, work/bam/NA12003.dedup.bam
+    wildcards: sample=NA12003
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=6360, disk=6.36 GB, disk_mib=6066, mem_mb=6360, mem=6.36 GB, mem_mib=6066, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        gatk HaplotypeCaller             -R /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa             -I work/bam/NA12003.dedup.bam             -O work/gvcf/NA12003.g.vcf.gz             -L chr20:1-10000000             -ERC GVCF             --native-pair-hmm-threads 2             2> logs/haplotypecaller/NA12003.log
+
+        test -s work/gvcf/NA12003.g.vcf.gz
+        test -s work/gvcf/NA12003.g.vcf.gz.tbi
+        
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+Job 20 has been submitted with SLURM jobid 11134904 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_haplotypecaller/NA12003/11134904.log).
+Job 12 has been submitted with SLURM jobid 11134905 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_haplotypecaller/NA12892/11134905.log).
+[Fri Oct 16 10:37:54 2026]
+Finished jobid: 5 (Rule: bwa_mem_paired)
+23 of 46 steps (50%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Fri Oct 16 10:37:55 2026]
+rule markduplicates:
+    input: work/align/NA12878.sam
+    output: work/bam/NA12878.dedup.bam, work/bam/NA12878.dedup.bam.bai, work/bam/NA12878_dup_metrics.txt, work/bam/NA12878_flagstat.txt
+    log: logs/markduplicates/NA12878.log
+    jobid: 4
+    reason: Missing output files: work/bam/NA12878_flagstat.txt, work/bam/NA12878.dedup.bam, work/bam/NA12878_dup_metrics.txt, work/bam/NA12878.dedup.bam.bai; Input files updated by another job: work/align/NA12878.sam
+    wildcards: sample=NA12878
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=2083, disk=2.08 GB, disk_mib=1987, mem_mb=2083, mem=2.08 GB, mem_mib=1987, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        samtools sort             -@ 2             -T work/bam/sort_NA12878             -o work/bam/NA12878.sorted.bam             work/align/NA12878.sam 2> logs/markduplicates/NA12878.log
+
+        test -s work/bam/NA12878.sorted.bam
+
+        gatk MarkDuplicates             -I work/bam/NA12878.sorted.bam             -O work/bam/NA12878.dedup.bam             -M work/bam/NA12878_dup_metrics.txt             2>> logs/markduplicates/NA12878.log
+
+        test -s work/bam/NA12878.dedup.bam
+        test -s work/bam/NA12878_dup_metrics.txt
+
+        samtools index work/bam/NA12878.dedup.bam 2>> logs/markduplicates/NA12878.log
+        test -s work/bam/NA12878.dedup.bam.bai
+
+        samtools flagstat work/bam/NA12878.dedup.bam > work/bam/NA12878_flagstat.txt
+        test -s work/bam/NA12878_flagstat.txt
+        
+[Fri Oct 16 10:37:55 2026]
+Finished jobid: 26 (Rule: bwa_mem_paired)
+24 of 46 steps (52%) done
+[Fri Oct 16 10:37:55 2026]
+Finished jobid: 10 (Rule: bwa_mem_paired)
+25 of 46 steps (54%) done
+Select jobs to execute...
+Execute 2 jobs...
+
+[Fri Oct 16 10:37:55 2026]
+rule markduplicates:
+    input: work/align/NA10851.sam
+    output: work/bam/NA10851.dedup.bam, work/bam/NA10851.dedup.bam.bai, work/bam/NA10851_dup_metrics.txt, work/bam/NA10851_flagstat.txt
+    log: logs/markduplicates/NA10851.log
+    jobid: 25
+    reason: Missing output files: work/bam/NA10851_dup_metrics.txt, work/bam/NA10851.dedup.bam, work/bam/NA10851_flagstat.txt, work/bam/NA10851.dedup.bam.bai; Input files updated by another job: work/align/NA10851.sam
+    wildcards: sample=NA10851
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=2112, disk=2.11 GB, disk_mib=2015, mem_mb=2112, mem=2.11 GB, mem_mib=2015, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        samtools sort             -@ 2             -T work/bam/sort_NA10851             -o work/bam/NA10851.sorted.bam             work/align/NA10851.sam 2> logs/markduplicates/NA10851.log
+
+        test -s work/bam/NA10851.sorted.bam
+
+        gatk MarkDuplicates             -I work/bam/NA10851.sorted.bam             -O work/bam/NA10851.dedup.bam             -M work/bam/NA10851_dup_metrics.txt             2>> logs/markduplicates/NA10851.log
+
+        test -s work/bam/NA10851.dedup.bam
+        test -s work/bam/NA10851_dup_metrics.txt
+
+        samtools index work/bam/NA10851.dedup.bam 2>> logs/markduplicates/NA10851.log
+        test -s work/bam/NA10851.dedup.bam.bai
+
+        samtools flagstat work/bam/NA10851.dedup.bam > work/bam/NA10851_flagstat.txt
+        test -s work/bam/NA10851_flagstat.txt
+        
+
+[Fri Oct 16 10:37:55 2026]
+rule markduplicates:
+    input: work/align/NA12891.sam
+    output: work/bam/NA12891.dedup.bam, work/bam/NA12891.dedup.bam.bai, work/bam/NA12891_dup_metrics.txt, work/bam/NA12891_flagstat.txt
+    log: logs/markduplicates/NA12891.log
+    jobid: 9
+    reason: Missing output files: work/bam/NA12891_flagstat.txt, work/bam/NA12891.dedup.bam, work/bam/NA12891_dup_metrics.txt, work/bam/NA12891.dedup.bam.bai; Input files updated by another job: work/align/NA12891.sam
+    wildcards: sample=NA12891
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=2132, disk=2.13 GB, disk_mib=2034, mem_mb=2132, mem=2.13 GB, mem_mib=2034, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        samtools sort             -@ 2             -T work/bam/sort_NA12891             -o work/bam/NA12891.sorted.bam             work/align/NA12891.sam 2> logs/markduplicates/NA12891.log
+
+        test -s work/bam/NA12891.sorted.bam
+
+        gatk MarkDuplicates             -I work/bam/NA12891.sorted.bam             -O work/bam/NA12891.dedup.bam             -M work/bam/NA12891_dup_metrics.txt             2>> logs/markduplicates/NA12891.log
+
+        test -s work/bam/NA12891.dedup.bam
+        test -s work/bam/NA12891_dup_metrics.txt
+
+        samtools index work/bam/NA12891.dedup.bam 2>> logs/markduplicates/NA12891.log
+        test -s work/bam/NA12891.dedup.bam.bai
+
+        samtools flagstat work/bam/NA12891.dedup.bam > work/bam/NA12891_flagstat.txt
+        test -s work/bam/NA12891_flagstat.txt
+        
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+Job 4 has been submitted with SLURM jobid 11134912 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_markduplicates/NA12878/11134912.log).
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+Job 25 has been submitted with SLURM jobid 11134913 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_markduplicates/NA10851/11134913.log).
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+Job 9 has been submitted with SLURM jobid 11134914 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_markduplicates/NA12891/11134914.log).
+[Fri Oct 16 10:38:35 2026]
+Finished jobid: 17 (Rule: markduplicates)
+26 of 46 steps (57%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Fri Oct 16 10:38:35 2026]
+rule haplotypecaller:
+    input: work/bam/NA07357.dedup.bam, work/bam/NA07357.dedup.bam.bai, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.fai, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.dict
+    output: work/gvcf/NA07357.g.vcf.gz, work/gvcf/NA07357.g.vcf.gz.tbi
+    log: logs/haplotypecaller/NA07357.log
+    jobid: 16
+    reason: Missing output files: work/gvcf/NA07357.g.vcf.gz, work/gvcf/NA07357.g.vcf.gz.tbi; Input files updated by another job: work/bam/NA07357.dedup.bam.bai, work/bam/NA07357.dedup.bam
+    wildcards: sample=NA07357
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=6464, disk=6.46 GB, disk_mib=6165, mem_mb=6464, mem=6.46 GB, mem_mib=6165, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        gatk HaplotypeCaller             -R /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa             -I work/bam/NA07357.dedup.bam             -O work/gvcf/NA07357.g.vcf.gz             -L chr20:1-10000000             -ERC GVCF             --native-pair-hmm-threads 2             2> logs/haplotypecaller/NA07357.log
+
+        test -s work/gvcf/NA07357.g.vcf.gz
+        test -s work/gvcf/NA07357.g.vcf.gz.tbi
+        
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+Job 16 has been submitted with SLURM jobid 11134924 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_haplotypecaller/NA07357/11134924.log).
+[Fri Oct 16 10:39:15 2026]
+Finished jobid: 34 (Rule: bwa_mem_paired)
+27 of 46 steps (59%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Fri Oct 16 10:39:15 2026]
+rule markduplicates:
+    input: work/align/NA12873.sam
+    output: work/bam/NA12873.dedup.bam, work/bam/NA12873.dedup.bam.bai, work/bam/NA12873_dup_metrics.txt, work/bam/NA12873_flagstat.txt
+    log: logs/markduplicates/NA12873.log
+    jobid: 33
+    reason: Missing output files: work/bam/NA12873.dedup.bam.bai, work/bam/NA12873_flagstat.txt, work/bam/NA12873_dup_metrics.txt, work/bam/NA12873.dedup.bam; Input files updated by another job: work/align/NA12873.sam
+    wildcards: sample=NA12873
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=2541, disk=2.54 GB, disk_mib=2424, mem_mb=2541, mem=2.54 GB, mem_mib=2424, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        samtools sort             -@ 2             -T work/bam/sort_NA12873             -o work/bam/NA12873.sorted.bam             work/align/NA12873.sam 2> logs/markduplicates/NA12873.log
+
+        test -s work/bam/NA12873.sorted.bam
+
+        gatk MarkDuplicates             -I work/bam/NA12873.sorted.bam             -O work/bam/NA12873.dedup.bam             -M work/bam/NA12873_dup_metrics.txt             2>> logs/markduplicates/NA12873.log
+
+        test -s work/bam/NA12873.dedup.bam
+        test -s work/bam/NA12873_dup_metrics.txt
+
+        samtools index work/bam/NA12873.dedup.bam 2>> logs/markduplicates/NA12873.log
+        test -s work/bam/NA12873.dedup.bam.bai
+
+        samtools flagstat work/bam/NA12873.dedup.bam > work/bam/NA12873_flagstat.txt
+        test -s work/bam/NA12873_flagstat.txt
+        
+[Fri Oct 16 10:39:15 2026]
+Finished jobid: 4 (Rule: markduplicates)
+28 of 46 steps (61%) done
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+[Fri Oct 16 10:39:16 2026]
+Finished jobid: 25 (Rule: markduplicates)
+29 of 46 steps (63%) done
+Select jobs to execute...
+Execute 2 jobs...
+
+[Fri Oct 16 10:39:16 2026]
+rule haplotypecaller:
+    input: work/bam/NA12878.dedup.bam, work/bam/NA12878.dedup.bam.bai, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.fai, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.dict
+    output: work/gvcf/NA12878.g.vcf.gz, work/gvcf/NA12878.g.vcf.gz.tbi
+    log: logs/haplotypecaller/NA12878.log
+    jobid: 3
+    reason: Missing output files: work/gvcf/NA12878.g.vcf.gz.tbi, work/gvcf/NA12878.g.vcf.gz; Input files updated by another job: work/bam/NA12878.dedup.bam, work/bam/NA12878.dedup.bam.bai
+    wildcards: sample=NA12878
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=6482, disk=6.48 GB, disk_mib=6182, mem_mb=6482, mem=6.48 GB, mem_mib=6182, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        gatk HaplotypeCaller             -R /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa             -I work/bam/NA12878.dedup.bam             -O work/gvcf/NA12878.g.vcf.gz             -L chr20:1-10000000             -ERC GVCF             --native-pair-hmm-threads 2             2> logs/haplotypecaller/NA12878.log
+
+        test -s work/gvcf/NA12878.g.vcf.gz
+        test -s work/gvcf/NA12878.g.vcf.gz.tbi
+        
+
+[Fri Oct 16 10:39:16 2026]
+rule haplotypecaller:
+    input: work/bam/NA10851.dedup.bam, work/bam/NA10851.dedup.bam.bai, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.fai, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.dict
+    output: work/gvcf/NA10851.g.vcf.gz, work/gvcf/NA10851.g.vcf.gz.tbi
+    log: logs/haplotypecaller/NA10851.log
+    jobid: 24
+    reason: Missing output files: work/gvcf/NA10851.g.vcf.gz.tbi, work/gvcf/NA10851.g.vcf.gz; Input files updated by another job: work/bam/NA10851.dedup.bam, work/bam/NA10851.dedup.bam.bai
+    wildcards: sample=NA10851
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=6486, disk=6.49 GB, disk_mib=6186, mem_mb=6486, mem=6.49 GB, mem_mib=6186, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        gatk HaplotypeCaller             -R /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa             -I work/bam/NA10851.dedup.bam             -O work/gvcf/NA10851.g.vcf.gz             -L chr20:1-10000000             -ERC GVCF             --native-pair-hmm-threads 2             2> logs/haplotypecaller/NA10851.log
+
+        test -s work/gvcf/NA10851.g.vcf.gz
+        test -s work/gvcf/NA10851.g.vcf.gz.tbi
+        
+Job 33 has been submitted with SLURM jobid 11134940 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_markduplicates/NA12873/11134940.log).
+[Fri Oct 16 10:39:16 2026]
+Finished jobid: 9 (Rule: markduplicates)
+30 of 46 steps (65%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Fri Oct 16 10:39:16 2026]
+rule haplotypecaller:
+    input: work/bam/NA12891.dedup.bam, work/bam/NA12891.dedup.bam.bai, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.fai, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.dict
+    output: work/gvcf/NA12891.g.vcf.gz, work/gvcf/NA12891.g.vcf.gz.tbi
+    log: logs/haplotypecaller/NA12891.log
+    jobid: 8
+    reason: Missing output files: work/gvcf/NA12891.g.vcf.gz.tbi, work/gvcf/NA12891.g.vcf.gz; Input files updated by another job: work/bam/NA12891.dedup.bam, work/bam/NA12891.dedup.bam.bai
+    wildcards: sample=NA12891
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=6507, disk=6.51 GB, disk_mib=6206, mem_mb=6507, mem=6.51 GB, mem_mib=6206, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        gatk HaplotypeCaller             -R /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa             -I work/bam/NA12891.dedup.bam             -O work/gvcf/NA12891.g.vcf.gz             -L chr20:1-10000000             -ERC GVCF             --native-pair-hmm-threads 2             2> logs/haplotypecaller/NA12891.log
+
+        test -s work/gvcf/NA12891.g.vcf.gz
+        test -s work/gvcf/NA12891.g.vcf.gz.tbi
+        
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+Job 3 has been submitted with SLURM jobid 11134941 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_haplotypecaller/NA12878/11134941.log).
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+Job 24 has been submitted with SLURM jobid 11134942 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_haplotypecaller/NA10851/11134942.log).
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+Job 8 has been submitted with SLURM jobid 11134943 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_haplotypecaller/NA12891/11134943.log).
+[Fri Oct 16 10:40:47 2026]
+Finished jobid: 33 (Rule: markduplicates)
+31 of 46 steps (67%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Fri Oct 16 10:40:47 2026]
+rule haplotypecaller:
+    input: work/bam/NA12873.dedup.bam, work/bam/NA12873.dedup.bam.bai, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa.fai, /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.dict
+    output: work/gvcf/NA12873.g.vcf.gz, work/gvcf/NA12873.g.vcf.gz.tbi
+    log: logs/haplotypecaller/NA12873.log
+    jobid: 32
+    reason: Missing output files: work/gvcf/NA12873.g.vcf.gz, work/gvcf/NA12873.g.vcf.gz.tbi; Input files updated by another job: work/bam/NA12873.dedup.bam.bai, work/bam/NA12873.dedup.bam
+    wildcards: sample=NA12873
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=6568, disk=6.57 GB, disk_mib=6264, mem_mb=6568, mem=6.57 GB, mem_mib=6264, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        gatk HaplotypeCaller             -R /courses/BINF6610.202710/data/refs/grch38-1000g/GRCh38_full_analysis_set_plus_decoy_hla.fa             -I work/bam/NA12873.dedup.bam             -O work/gvcf/NA12873.g.vcf.gz             -L chr20:1-10000000             -ERC GVCF             --native-pair-hmm-threads 2             2> logs/haplotypecaller/NA12873.log
+
+        test -s work/gvcf/NA12873.g.vcf.gz
+        test -s work/gvcf/NA12873.g.vcf.gz.tbi
+        
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+Job 32 has been submitted with SLURM jobid 11134961 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_haplotypecaller/NA12873/11134961.log).
+[Fri Oct 16 10:41:26 2026]
+Finished jobid: 30 (Rule: bwa_mem_paired)
+32 of 46 steps (70%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Fri Oct 16 10:41:26 2026]
+rule markduplicates:
+    input: work/align/NA12813.sam
+    output: work/bam/NA12813.dedup.bam, work/bam/NA12813.dedup.bam.bai, work/bam/NA12813_dup_metrics.txt, work/bam/NA12813_flagstat.txt
+    log: logs/markduplicates/NA12813.log
+    jobid: 29
+    reason: Missing output files: work/bam/NA12813.dedup.bam.bai, work/bam/NA12813.dedup.bam, work/bam/NA12813_dup_metrics.txt, work/bam/NA12813_flagstat.txt; Input files updated by another job: work/align/NA12813.sam
+    wildcards: sample=NA12813
+    threads: 2
+    resources: tmpdir=<TBD>, disk_mb=3521, disk=3.52 GB, disk_mib=3358, mem_mb=3521, mem=3.52 GB, mem_mib=3358, slurm_account=binf6610.202710, slurm_partition=courses
+Shell command: 
+        samtools sort             -@ 2             -T work/bam/sort_NA12813             -o work/bam/NA12813.sorted.bam             work/align/NA12813.sam 2> logs/markduplicates/NA12813.log
+
+        test -s work/bam/NA12813.sorted.bam
+
+        gatk MarkDuplicates             -I work/bam/NA12813.sorted.bam             -O work/bam/NA12813.dedup.bam             -M work/bam/NA12813_dup_metrics.txt             2>> logs/markduplicates/NA12813.log
+
+        test -s work/bam/NA12813.dedup.bam
+        test -s work/bam/NA12813_dup_metrics.txt
+
+        samtools index work/bam/NA12813.dedup.bam 2>> logs/markduplicates/NA12813.log
+        test -s work/bam/NA12813.dedup.bam.bai
+
+        samtools flagstat work/bam/NA12813.dedup.bam > work/bam/NA12813_flagstat.txt
+        test -s work/bam/NA12813_flagstat.txt
+        
+[Fri Oct 16 10:41:26 2026]
+Finished jobid: 12 (Rule: haplotypecaller)
+33 of 46 steps (72%) done
+No wall time information given. This might or might not work on your cluster. If not, specify the resource runtime in your rule or as a reasonable default via --default-resources.
+Job 29 has been submitted with SLURM jobid 11134969 (log: /home/nagajothipurushota.a/assign-1-a5/.snakemake/slurm_logs/rule_markduplicates/NA12813/11134969.log).
+[Fri Oct 16 10:42:57 2026]
+Finished jobid: 20 (Rule: haplotypecaller)
+34 of 46 steps (74%) done

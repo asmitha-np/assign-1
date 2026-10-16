@@ -1,0 +1,7 @@
+Assignment 4 (Nextflow), complete VCF records:
+3ff3081f3712ea3a300ff8e6443098b701551d07f0360291f004bbb0fd0945d6
+
+Assignment 5 (Snakemake), complete VCF records:
+6ea57c083f41c0e77912847f0e221cd2d711ed95a9d7f3c6cbfbd821b1ee53c0
+
+Both pipelines produced 36,853 variant records. Comparing CHROM, POS, REF, and ALT confirmed that every variant matches in the same order. The complete-record checksums differ because fields beyond variant identity differ between the VCF files; the exact fields responsible have not yet been isolated.
