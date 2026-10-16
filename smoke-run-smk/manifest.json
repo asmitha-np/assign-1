@@ -1,0 +1,40 @@
+{
+  "pipeline": {
+    "name": "variant-call",
+    "version": "1.0.0",
+    "implementation": "snakemake",
+    "revision": "none",
+    "git_sha": "none",
+    "run_id": "snakemake-20261016T075058",
+    "started_at": "2026-10-16T07:50:58.493027-04:00",
+    "launch_dir": "/Users/asmithanagajothipurushotam/Desktop/binf6610/assign-1",
+    "finished_at": "2026-10-16T11:50:59Z",
+    "exit_status": "success"
+  },
+  "params": {
+    "samplesheet": "/Users/asmithanagajothipurushotam/smoke/samplesheet.csv",
+    "ref": "/Users/asmithanagajothipurushotam/smoke/smoke.fa",
+    "region": "smoke_1mb",
+    "outdir": "results",
+    "platform": "laptop",
+    "executor": "local"
+  },
+  "platform": {
+    "kind": "laptop",
+    "executor": "local",
+    "engine": "snakemake 9.27.0",
+    "containers": {}
+  },
+  "samples": [
+    {"sample_id": "smoke_01", "library_type": "paired", "condition": "unaffected"},
+    {"sample_id": "smoke_02", "library_type": "paired", "condition": "affected"},
+    {"sample_id": "smoke_03", "library_type": "single", "condition": "affected"}
+  ],
+  "outputs": [
+    {"path": "cohort.filtered.vcf.gz", "checksum": "sha256:d1323396a6370e48e63176c96cab73be745038ecac8fe36a9b9f1e976a71ab22"},
+    {"path": "cohort.filtered.vcf.gz.tbi", "checksum": "sha256:de01e01d5c68ba899f33d114ced45293bc4754806ccc50bf84975a26da545cf3"},
+    {"path": "multiqc_report.html", "checksum": "sha256:2a94542f23a72b20060267760be72811d2a73edf8547f25d320687715aa79347"},
+    {"path": "samples.tsv", "checksum": "sha256:d534edf8132cce4c541af0eea6cc345b17613e1b4a7a5286742aa8d16395257c"},
+    {"path": "variants.tsv", "checksum": "sha256:69beab824707c5fb6faf44edadf3acdad84ea137f8a48d7fa4a13201f703bea0"}
+  ]
+}

@@ -296,3 +296,134 @@ rule haplotypecaller:
         test -s {output.index}
         """
 
+# Stage 6: Import per-sample GVCFs and perform joint genotyping
+rule joint_genotype:
+    input:
+        gvcfs=expand("work/gvcf/{sample}.g.vcf.gz", sample=SAMPLES),
+        tbis=expand("work/gvcf/{sample}.g.vcf.gz.tbi", sample=SAMPLES),
+        ref=REF,
+        fai=REF_FAI,
+        dict=REF_DICT
+    output:
+        vcf="work/joint/cohort.vcf.gz",
+        index="work/joint/cohort.vcf.gz.tbi"
+    log:
+        "logs/joint_genotype.log"
+    threads: 2
+    container:
+        IMAGES["gatk"]
+    params:
+        region=config["region"],
+        workspace="work/joint/genomicsdb"
+    shell:
+        """
+        # Build a sample-name map using absolute GVCF paths
+        : > work/joint/sample_map.txt
+
+        for gvcf in {input.gvcfs}; do
+            sample=$(basename "$gvcf" .g.vcf.gz)
+            printf '%s\\t%s\\n' \
+                "$sample" "$(pwd)/$gvcf" \
+                >> work/joint/sample_map.txt
+        done
+
+        test -s work/joint/sample_map.txt
+
+        # Remove an incomplete workspace from a previous failed run
+        rm -rf {params.workspace}
+
+        gatk GenomicsDBImport \
+            --sample-name-map work/joint/sample_map.txt \
+            --genomicsdb-workspace-path {params.workspace} \
+            -L {params.region} \
+            --genomicsdb-shared-posixfs-optimizations true \
+            2> {log}
+
+        test -d {params.workspace}
+
+        gatk GenotypeGVCFs \
+            -R {input.ref} \
+            -V gendb://{params.workspace} \
+            -O {output.vcf} \
+            -L {params.region} \
+            2>> {log}
+
+        test -s {output.vcf}
+        test -s {output.index}
+        """
+
+# Stage 7: Hard-filter joint-called variants and export variant table
+rule filter_variants:
+    input:
+        vcf="work/joint/cohort.vcf.gz",
+        index="work/joint/cohort.vcf.gz.tbi",
+        ref=REF,
+        fai=REF_FAI,
+        dict=REF_DICT
+    output:
+        vcf=f"{OUT}/cohort.filtered.vcf.gz",
+        index=f"{OUT}/cohort.filtered.vcf.gz.tbi",
+        table=f"{OUT}/variants.tsv"
+    log:
+        "logs/filter_variants.log"
+    threads: 2
+    container:
+        IMAGES["gatk"]
+    shell:
+        """
+        gatk VariantFiltration \
+            -R {input.ref} \
+            -V {input.vcf} \
+            -O {output.vcf} \
+            --filter-expression "QD < 2.0" \
+            --filter-name "LowQD" \
+            2> {log}
+
+        test -s {output.vcf}
+        test -s {output.index}
+
+        printf 'chrom\\tpos\\tref\\talt\\tqual\\tfilter\\n' > {output.table}
+
+        bcftools query \
+            -f '%CHROM\\t%POS\\t%REF\\t%ALT\\t%QUAL\\t%FILTER\\n' \
+            {output.vcf} >> {output.table}
+
+        test -s {output.table}
+        """
+
+# Stage 8: Aggregate quality-control reports using MultiQC
+rule multiqc:
+    input:
+        fastqc=expand("work/fastqc/{sample}.done", sample=SAMPLES),
+        fastp=expand("work/trim/{sample}.fastp.json", sample=SAMPLES),
+        metrics=expand("work/bam/{sample}_dup_metrics.txt", sample=SAMPLES),
+        flagstat=expand("work/bam/{sample}_flagstat.txt", sample=SAMPLES)
+    output:
+        report=f"{OUT}/multiqc_report.html"
+    log:
+        "logs/multiqc.log"
+    threads: 1
+    container:
+        IMAGES["multiqc"]
+    shell:
+        """
+        multiqc -q -f \
+            -o {OUT} \
+            work/fastqc work/trim work/bam \
+            > {log} 2>&1
+
+        test -s {output.report}
+        """
+
+# Stage 9: Publish results and generate provenance manifest
+
+PUBLISH_SHEET = rules.validate.output
+
+PUBLISH_RESULTS = [
+    f"{OUT}/cohort.filtered.vcf.gz",
+    f"{OUT}/cohort.filtered.vcf.gz.tbi",
+    f"{OUT}/variants.tsv",
+    f"{OUT}/multiqc_report.html",
+]
+
+include: "rules/publish.smk"
