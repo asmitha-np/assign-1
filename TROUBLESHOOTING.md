@@ -1,44 +1,157 @@
+# Assignment 5 — Snakemake Troubleshooting
 
-## 1. Understanding queue versus value channel
-While testing stage 3, I changed the reference input in main.nf from ref to channel.fromPath(params.ref), because I wanted to understand how nextflow handles queue channel when compare with value channel.
+## 1. Interrupting Snakemake and restarting
 
-So, the smoke dataset had 3 samples. Before the change it completed all 3/3 tasks. After changing it to a queue channel, it reported 1 of 1, cached:1, even though fastp completed all 3/3 tasks. There was no error here, but the only one sample made it to stage 3.
+For my first experiment, I wanted to understand how Snakemake handles an interrupted workflow and whether it would rerun all the jobs or reuse the ones that had already completed.
 
-I restored the original value channel `BWA_MEM(FASTP.out.reads, ref, ref_index)` and reran the workflow using -resume and BWA-MEM returned 3 of 3, cached:3.
+I started a fresh smoke run using the laptop profile in a separate directory called `interrupt-attempt-3/`.
 
-By doing this, I learnt that queue channel containing one reference file supplies that file to only one task, whereas a value channel is resuable and allows all three sample tasks to access the same reference. I also learned that a nextflow run can finsh successfully even only 1 sample is processed. Instead of relying on the successfull completion, check counts is also important to ensure whether all the sample were processed.
+Command used:
 
-## 2. Missing bash $ escape in nextflow
-I tested stage 3 again and removed the backslach before the $ in `records=\$(samtools view -c ${meta.id}.sam) to understand how nextflow handles bash commands inside a script block.
+```bash
+snakemake --snakefile "$PWD/Snakefile" \
+  --directory "$PWD/interrupt-attempt-3" \
+  --profile "$PWD/profiles/laptop" \
+  --configfile "$PWD/config.yaml" \
+  --config samplesheet="$HOME/smoke/samplesheet.csv" \
+  ref="$HOME/smoke/smoke.fa" region=smoke_1mb \
+  outdir=results platform=laptop executor=local
+```
 
-After runnign the smoke dataset, BWA-MEM failed with exit status 2. I checked the failed task's work directory and found that `/command.sh` contained `records=smoke_03samtools view -c smoke_03.sam)` instead of the bash command. The `.command.err` file reported syntax error near the unexpected `)`. I also checked `.command.run` and confirmed that Nextflow launched the task through Docker and executed `.command.sh` using `/bin/bash -euo pipefail.
+While the workflow was running, I pressed Ctrl+C. At that point, `validate` and `fastp_paired` had completed, so Snakemake had finished 2 out of 21 jobs.
 
-I restored the backslash before $ and reran the pipeline. All 3 BWA-MEM tasks were completed successfully from the cache nad MARKDUPLICATES and HAPLOTYPECALLER stages were also completed.
+The terminal reported:
 
-From this I better understood that $ need to be escaped inside the nextflow script blocks when they are meant for bash and not nextflow. I also understood how `.command.sh`, `.command.err` and `.command.run` help identify whether a failure came from generated command or task execution.
+```text
+SIGINT: 2
+Terminating processes on user request
+```
 
-## 3. Interrupting nextflow and resuming
-I started a fresh smoke run usign a different output directory without -resume. While VALIDATE was running, I pressed Ctrl+C to interrupt the pipeline. Nextflow showed `VALIDATE | 0 of 1 and reported WARN: Killing running tasks (1)`
+The interrupted FastQC job also reported exit status 130.
 
-I then restarted the pipeline with the same inputs and output directory using -resume desparate_pare. This time, Nextflow reported VALIDATE as cached 1 of 1, while the remaing 19 tasks executed successfully. The pipeline completed in 1m 47s and generated all six expected output files.
+I restarted the workflow using the exact same command without adding `--rerun-incomplete`. I expected Snakemake to complain about incomplete files and ask me to use that option, but that did not happen.
 
-I expected the interrupted VALIDATE task to run again, but Nextflow reused the cached result instead. This taught me that Nextflow can recover from an interrupted run by reusing matching complete tasks rather than restarting the entire workflow. Also changing the output directory does not necessarily prevent Nextflow from finding previously cached tasks.
+Instead, Snakemake recognized the previously completed jobs and scheduled 19 jobs. The workflow completed successfully in approximately 54 seconds.
 
-## 4. Testing 2 minute time limit for HAPLOTYPECALLER on Explorer
-For the 4th experiment I decided to chance the time limit for HAPLOTYPECALLER to 2m in the `nextflow.config` in the explorer and submitted the pipeline.
+From this experiment, I learned that Snakemake can recover from an interruption without restarting the entire workflow. It reused the successfully completed jobs and executed the unfinished work. I also learned that `--rerun-incomplete` is not always required after Ctrl+C, although it can be useful when Snakemake detects incomplete output files.
 
-The pipeline reached the HAPLOTYPECALLER, but the process for sample NA07357 failed with exit status 140. I checked the Slurm job using sacct:
-`sacct -j 10928866 --format=JobID,JobName,State,Elapsed,Timelimit,ExitCode`
+## 2. Removing the sample wildcard from the BWA-MEM log filename
 
-Slurm reported job 10928866 as FAILED, with an elapsed time of 00:01:12, a time limit of 00:02:00, and exit code 12:0.
+For the second experiment, I wanted to understand why Snakemake requires consistent wildcards in output and log filenames.
 
-I expected that the job would run exactly for 2m and then report TIMEOUT, but it failed earlier. So, this helped me understand that Nextflow can stop a task before the full Slurm time limit is reached. I later restored the original time limit and resubmitted the pipeline using -resume and it ran successfully.
+In the `bwa_mem_paired` rule of my `Snakefile`, I temporarily changed the log filename from `logs/bwa/{sample}.log` to `logs/bwa_mem.log`.
 
-## 5. GenomicsDBImport on Explorer
-When I ran my eight-sample Nextflow pipeline on Explorer, the `JOINT_GENOTYPE` process kept getting stuck at importing batch 1 at 8 samples. I tried increasing the time limit but the process did not start. I checked whether all eight GVCF files and their indexes were valid using bcftools. I also tried creating a separate Slurm script to test independently (without nextflow). The first test timed out after 30 minutes, even though Slurm reported only 22 seconds of CPU time.
+I then ran a dry run using the same smoke dataset and laptop configuration, adding `-n` to the command.
 
-I then checked the available GATK options and tested `--genomicsdb-shared-posixfs-optimizations true`, which is intended for shared filesystems.
+Snakemake stopped while building the workflow and reported:
 
-With this option, the standalone test completed in 4 minutes 23 seconds. I added the same option to modules/joint_genotype.nf and resumed the pipeline using -resume. The full Explorer run completed successfully in 22 minutes 35 seconds.
+```text
+RuleException in file "Snakefile", line 165:
+Not all output, log and benchmark files of rule bwa_mem_paired
+contain the same wildcards. This is crucial though, in order
+to avoid that two or more jobs write to the same file.
+```
 
-From this, I learned that when a nextflow process fails, it is better to check the underlying command/script separately rather than blindly increasing the runtime and running the whole pipeline.
+This happened because the rule produces separate outputs for different samples, but I had changed the log filename to a single shared file without the `{sample}` wildcard.
+
+I restored the original log path, `logs/bwa/{sample}.log`.
+
+From this experiment, I learned that Snakemake requires compatible wildcards across a rule's output and log files. Without `{sample}` in the log path, multiple jobs could attempt to write to the same file. I also understood why dry runs are useful for catching workflow problems before executing computationally expensive jobs.
+
+## 3. Removing wildcard constraints from paired-end and single-end trimming
+
+For my third experiment, I wanted to understand how Snakemake decides which rule to execute when multiple rules have similar output patterns.
+
+My workflow contains two trimming rules, `fastp_paired` and `fastp_single`, for paired-end and single-end sequencing data.
+
+I temporarily removed the `wildcard_constraints` blocks from both rules and ran a dry run using the smoke dataset.
+
+Snakemake reported:
+
+```text
+AmbiguousRuleException:
+Rules fastp_single and fastp_paired are ambiguous for the file
+work/trim/smoke_01_R1.trim.fastq.gz.
+
+Wildcards:
+    fastp_single: sample=smoke_01
+    fastp_paired: sample=smoke_01
+```
+
+I initially expected Snakemake to distinguish the rules based on whether the input data was paired-end or single-end. However, both rules could match the same requested output filename when their wildcard patterns were unrestricted.
+
+To fix this, I restored the original `wildcard_constraints` for both rules, using the paired-sample list for `fastp_paired` and the single-end sample list for `fastp_single`. I then checked the `Snakefile` to confirm that both constraints were present again.
+
+From this experiment, I learned that Snakemake determines which rule can produce a requested file based on output patterns. Even when two rules are intended for different sample types, they can become ambiguous if their wildcard patterns overlap. Wildcard constraints help Snakemake select the correct rule before execution.
+
+## 4. Disabling Apptainer on Explorer and recovering the workflow
+
+For my fourth experiment, I wanted to understand what happens when a Snakemake workflow is submitted on Explorer without its required container environment.
+
+I used a separate directory called `apptainer-failure-test/` so that I would not disturb the outputs from my previously completed eight-sample pipeline.
+
+First, I temporarily removed the following line from `profiles/explorer/profile.yaml`:
+
+```yaml
+software-deployment-method: [apptainer]
+```
+
+I submitted the isolated workflow using:
+
+```bash
+sbatch slurm/apptainer-failure.sbatch
+```
+
+The first Slurm head job, `11147205`, failed with exit code `1:0`.
+
+I checked the individual rule logs under `.snakemake/slurm_logs/` and `logs/` to understand what had happened.
+
+For example, the `fastp_paired` rule for sample `NA12873` failed in Slurm job `11147260`. Its Slurm log indicated that Singularity containers were ignored and that the command returned exit status 127.
+
+The corresponding rule log, `logs/fastp/NA12873.log`, reported:
+
+```text
+/usr/bin/bash: line 2: fastp: command not found
+```
+
+This confirmed that the workflow was trying to execute `fastp` directly without the container that provided the executable.
+
+I restored `software-deployment-method: [apptainer]` in the Explorer profile and resubmitted the workflow.
+
+However, the first recovery attempt, head job `11147687`, failed during the `validate` rule. Snakemake had scheduled 46 jobs, including validation, and reported that the software environment had changed since the previous execution.
+
+The validation log showed:
+
+```text
+bash: /scratch/nagajothipurushota.a/assign-1-a5/bin/validate_samplesheet.sh:
+No such file or directory
+```
+
+I checked the script on Explorer and confirmed that it existed on the host. After investigating further, I realized that the problem was related to my isolated test directory.
+
+Apptainer could access the current working directory, but the parent repository containing the validation script was not visible inside the container.
+
+I updated the isolated Slurm test script to explicitly bind the repository directory:
+
+```bash
+export APPTAINER_BINDPATH="/courses:/courses,${SLURM_SUBMIT_DIR}:${SLURM_SUBMIT_DIR}"
+```
+
+I then resubmitted the recovery workflow using `sbatch slurm/apptainer-failure.sbatch`.
+
+This time, Slurm head job `11148025` completed successfully with exit code `0:0`, taking 34 minutes and 41 seconds.
+
+The final Snakemake log confirmed:
+
+```text
+Finished jobid: 0 (Rule: all)
+46 of 46 steps (100%) done
+```
+
+After completion, I ran another dry run to check whether Snakemake considered the workflow up to date.
+
+The dry run proposed only two jobs: `publish` and `all`. The `publish` rule was triggered because the manifest parameters included a new run timestamp and a slightly different script path. None of the computational processing rules, including trimming, alignment, variant calling, and joint genotyping, needed to rerun.
+
+From this experiment, I learned the importance of checking both the Slurm job logs and the individual Snakemake rule logs. The original exit status 127 indicated that an executable was missing because the container environment had been disabled. The recovery attempt revealed a separate issue with Apptainer bind mounts, where a script existed on the host but was inaccessible inside the container.
+
+Restoring Apptainer and explicitly binding the repository allowed the entire workflow to complete successfully. I also learned that Snakemake can detect changes in software environments and use that information to determine which jobs need to rerun. The final dry run showed that changes to run metadata can trigger the `publish` rule even when the computational outputs are already complete.
