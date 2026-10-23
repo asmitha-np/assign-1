@@ -1,0 +1,15 @@
+Assignment 6 AWS Teardown Verification
+Date: 2026-10-23
+Region: us-east-2
+
+AWS Batch job queues: CLEAN
+AWS Batch compute environments: CLEAN
+AWS Batch active job definitions: CLEAN
+ECR repositories: CLEAN
+IAM roles (binf6610): CLEAN
+CloudWatch log groups: CLEAN
+ECS clusters: CLEAN
+ECS active task definitions: CLEAN
+S3 buckets: CLEAN
+
+All listed resources were checked using AWS CLI after teardown.
