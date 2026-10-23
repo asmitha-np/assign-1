@@ -1,0 +1,23 @@
+{
+  "run_finished": "2026-10-23T18:09:39Z",
+  "samplesheet": "samplesheet.csv",
+  "reference": "/tmp/run.OlJJg1/data/smoke.fa",
+  "region": "smoke_1mb",
+  "git_sha": "unknown",
+  "host": "ip-172-31-39-17.us-east-2.compute.internal",
+  "slurm_job_id": "none",
+  "slurm_cpus": "none",
+  "batch_job_id": "38ec48d7-fe6c-40c7-858e-a00dcf64c339",
+  "batch_queue": "binf6610-queue",
+  "batch_compute_environment": "binf6610-fargate",
+  "container": "none",
+  "tools": {
+    "bwa": "0.7.19-r1273",
+    "samtools": "1.24",
+    "bcftools": "1.24",
+    "gatk": "4.6.2.0",
+    "fastqc": "0.12.1",
+    "fastp": "1.3.7",
+    "multiqc": "1.35"
+  }
+}

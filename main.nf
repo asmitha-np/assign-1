@@ -23,18 +23,22 @@ workflow {
                 single_end: row.library_type == 'single'
             ]
 
-            def r1 = sheet.parent.resolve(row.r1_fastq)
+            def r1 = row.r1_fastq.startsWith('s3://')
+                ? file(row.r1_fastq)
+                : sheet.parent.resolve(row.r1_fastq)
 
             def reads = meta.single_end
                 ? [r1]
-                : [r1, sheet.parent.resolve(row.r2_fastq)]
+                : [r1, row.r2_fastq.startsWith('s3://')
+                    ? file(row.r2_fastq)
+                    : sheet.parent.resolve(row.r2_fastq)]
 
             [meta, reads]
         }
 
     ref       = file(params.ref)
     ref_index = files("${params.ref}.*")
-    ref_dict  = file("${ref.parent}/${ref.baseName}.dict")
+    ref_dict  = ref.resolveSibling("${ref.baseName}.dict")
 
     VALIDATE(
         sheet,
