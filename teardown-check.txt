@@ -1,15 +1,26 @@
-Assignment 6 AWS Teardown Verification
-Date: 2026-10-23
-Region: us-east-2
+BINF6610 Assignment 6, teardown check, 2026-10-24 00:14 UTC, region us-east-2, signed in as AccountFullAccessRole
 
-AWS Batch job queues: CLEAN
-AWS Batch compute environments: CLEAN
-AWS Batch active job definitions: CLEAN
-ECR repositories: CLEAN
-IAM roles (binf6610): CLEAN
-CloudWatch log groups: CLEAN
-ECS clusters: CLEAN
-ECS active task definitions: CLEAN
-S3 buckets: CLEAN
+  ok batch job queues                   nothing
+  ok batch compute environments         nothing
+  ok batch job definitions (ACTIVE)     nothing
+  ok ecs task definitions (ACTIVE)      nothing
+  ok ecs task definitions (INACTIVE)    nothing
+  ok ecs clusters                       nothing
+  ok ecr repositories                   nothing
+  ok s3 buckets                         nothing
+  ok cloudwatch log groups              nothing
+  ok efs file systems                   nothing
+  ok iam roles you made                 nothing
+  ok ec2 instances (not terminated)     nothing
+  ok ebs volumes                        nothing
+  ok elastic ip addresses               nothing
+  ok nat gateways                       nothing
+  ok network interfaces (available)     nothing
 
-All listed resources were checked using AWS CLI after teardown.
+  not counted, because nothing bills for them:
+     job definitions (INACTIVE)         9
+     service-linked roles (Batch, ECS)  AWSServiceRoleForBatch AWSServiceRoleForECS
+     finished jobs                      listed for 7 days on Batch's Jobs page
+     your ECR image, on this laptop     <account>.dkr.ecr.us-east-2.amazonaws.com/variant-call:latest
+
+CLEAN

@@ -1,1 +1,2 @@
-342f453e1145eeb7cbaa6feb26ab647a93517912c3209e3870421883e4735dae
+smoke-run/cohort.filtered.vcf.gz  04f6545ecd6ebbb01290ef974ff2b383e26b94e6e4005f691b9df7a15631df7d
+aws-run/cohort.filtered.vcf.gz  04f6545ecd6ebbb01290ef974ff2b383e26b94e6e4005f691b9df7a15631df7d

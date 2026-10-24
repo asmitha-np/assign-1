@@ -19,7 +19,7 @@
     "platform": "awsbatch"
   },
   "platform": {
-    "kind": "awsbatch",
+    "kind": "aws-batch",
     "executor": "awsbatch",
     "engine": "nextflow 26.04.6",
     "containers": {
@@ -32,15 +32,42 @@
     }
   },
   "samples": [
-    {"sample_id": "smoke_01", "library_type": "paired", "condition": "unaffected"},
-    {"sample_id": "smoke_02", "library_type": "paired", "condition": "affected"},
-    {"sample_id": "smoke_03", "library_type": "single", "condition": "affected"}
+    {
+      "sample_id": "smoke_01",
+      "library_type": "paired",
+      "condition": "unaffected"
+    },
+    {
+      "sample_id": "smoke_02",
+      "library_type": "paired",
+      "condition": "affected"
+    },
+    {
+      "sample_id": "smoke_03",
+      "library_type": "single",
+      "condition": "affected"
+    }
   ],
   "outputs": [
-    {"path": "cohort.filtered.vcf.gz", "checksum": "sha256:8c97518e913435d039ae752e7482e8f45a88258f74d39f77876ab5824d87dd12"},
-    {"path": "cohort.filtered.vcf.gz.tbi", "checksum": "sha256:7272fea06e656b66eea91803d55ad06828fe675c587e5ecb50a9e093a738753b"},
-    {"path": "multiqc_report.html", "checksum": "sha256:e503b98f1a12cbb6a7c028dddcfa10a75a6bd87bda823eed0297f53347764bd2"},
-    {"path": "samples.tsv", "checksum": "sha256:d534edf8132cce4c541af0eea6cc345b17613e1b4a7a5286742aa8d16395257c"},
-    {"path": "variants.tsv", "checksum": "sha256:69beab824707c5fb6faf44edadf3acdad84ea137f8a48d7fa4a13201f703bea0"}
+    {
+      "path": "cohort.filtered.vcf.gz",
+      "checksum": "sha256:8c97518e913435d039ae752e7482e8f45a88258f74d39f77876ab5824d87dd12"
+    },
+    {
+      "path": "cohort.filtered.vcf.gz.tbi",
+      "checksum": "sha256:7272fea06e656b66eea91803d55ad06828fe675c587e5ecb50a9e093a738753b"
+    },
+    {
+      "path": "multiqc_report.html",
+      "checksum": "sha256:e503b98f1a12cbb6a7c028dddcfa10a75a6bd87bda823eed0297f53347764bd2"
+    },
+    {
+      "path": "samples.tsv",
+      "checksum": "sha256:d534edf8132cce4c541af0eea6cc345b17613e1b4a7a5286742aa8d16395257c"
+    },
+    {
+      "path": "variants.tsv",
+      "checksum": "sha256:69beab824707c5fb6faf44edadf3acdad84ea137f8a48d7fa4a13201f703bea0"
+    }
   ]
 }
