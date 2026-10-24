@@ -1,8 +1,8 @@
-# Assignment 6 — AWS Batch
+# Assignment 6 - AWS Batch
 
 This branch contains two implementations of the variant-calling pipeline on AWS Batch.
 
-## Part A — Bash pipeline
+## Part A - Bash pipeline
 
 - Container definition: `aws/Dockerfile`
 - AWS Batch entry script: `aws/batch_run.sh`
@@ -10,7 +10,7 @@ This branch contains two implementations of the variant-calling pipeline on AWS 
 - Successful run outputs: `aws-run/`
 - Variant-record checksum: `aws-run/records-sha256.txt`
 
-## Part B — Nextflow pipeline
+## Part B - Nextflow pipeline
 
 - Workflow: `main.nf`
 - AWS Batch configuration: `nextflow.config`
@@ -20,6 +20,6 @@ This branch contains two implementations of the variant-calling pipeline on AWS 
 
 The Nextflow execution completed successfully with 20 of 20 tasks reporting exit status 0. The included `pipeline_info/report.html` was generated during a preview run and should not be used as evidence of the completed execution.
 
-## Part C — Cleanup
+## Part C - Cleanup
 
 AWS resources were removed after testing. The manual post-teardown verification is recorded in `teardown-check.txt`.
