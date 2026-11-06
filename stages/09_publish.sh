@@ -25,13 +25,7 @@ stage_publish() {
         return 1
     fi
 
-    # Publish the filtered cohort VCF and record checksum first
-    cp "$filtered_vcf" "$RESULTS/cohort.filtered.vcf.gz"
-
-    bcftools view -H "$filtered_vcf" |
-        sha256sum | awk '{print $1}' > "$RESULTS/records-sha256.txt"
-
-    # Generate manifest after all published outputs exist
+    # Write the run manifest using the supplied helper
     bash "${HERE}/lib/write_manifest.sh" \
         "$manifest" \
         "$SHEET" \
@@ -42,6 +36,11 @@ stage_publish() {
         log "ERROR: manifest was not produced"
         return 1
     fi
+
+    # Publish the filtered cohort VCF and its record checksum
+    cp "$filtered_vcf" "$RESULTS/cohort.filtered.vcf.gz"
+
+    bcftools view -H "$filtered_vcf" | sha256sum | awk '{print $1}'         > "$RESULTS/records-sha256.txt"
 
     log "results in ${RESULTS}:"
     ls -1 "$RESULTS" >&2
