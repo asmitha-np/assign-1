@@ -1,0 +1,66 @@
+{
+  "pipeline": {
+    "name": "variant-call",
+    "version": "1.0.0",
+    "implementation": "aws-batch",
+    "git_sha": "db1945ea4d680b9d8895da9cf2f0147f62fefc9d",
+    "run_id": "2026-11-06T08:20:29Z-ff2dc30a",
+    "started_at": "2026-11-06T08:20:29Z",
+    "finished_at": "2026-11-06T08:20:29Z",
+    "exit_status": "success"
+  },
+  "platform": {
+    "kind": "aws-batch",
+    "batch_job_id": "91ac6b58-7826-4090-90b3-685bc99896a4",
+    "region": "us-east-2"
+  },
+  "reference": {
+    "genome": "smoke.fa"
+  },
+  "samples": [
+    {
+      "sample_id": "smoke_01",
+      "condition": "unaffected",
+      "library_type": "paired"
+    },
+    {
+      "sample_id": "smoke_02",
+      "condition": "affected",
+      "library_type": "paired"
+    },
+    {
+      "sample_id": "smoke_03",
+      "condition": "affected",
+      "library_type": "single"
+    }
+  ],
+  "outputs": [
+    {
+      "stage": "publish",
+      "type": "cohort_vcf",
+      "path": "cohort.filtered.vcf.gz",
+      "checksum": "sha256:1315bc12e181d42320c8ee6f3becf5c7bba7ed2c31f44c12646140342b1fb540"
+    },
+    {
+      "stage": "publish",
+      "type": "variant_table",
+      "path": "variants.tsv",
+      "checksum": "sha256:2b81e04aad593f016ee1b0b78d84d873cacb007e8fd4a0ab2c7c75368882e418"
+    },
+    {
+      "stage": "publish",
+      "type": "checksum",
+      "path": "records-sha256.txt",
+      "checksum": "sha256:ada31905bace804a93f21488086a2b6df7a12a7a204b9503d2b98089adddc977"
+    }
+  ],
+  "metrics": [
+    {
+      "metric": "n_variants_pass",
+      "value": 2965,
+      "unit": "count",
+      "stage": "publish",
+      "sample_id": null
+    }
+  ]
+}
