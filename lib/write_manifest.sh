@@ -13,8 +13,8 @@ REGION=${4:-none}
 
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 
-if [[ -n "${GITHUB_SHA:-}" ]]; then
-    SHA=$GITHUB_SHA
+if [[ -n "${GIT_SHA:-${GITHUB_SHA:-}}" ]]; then
+    SHA=${GIT_SHA:-$GITHUB_SHA}
 else
     SHA=$(git -C "$HERE" rev-parse HEAD 2>/dev/null || echo unknown)
 fi

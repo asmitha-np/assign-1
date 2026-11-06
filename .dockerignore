@@ -28,3 +28,8 @@ interrupt-ctrlc-test*/
 logs/
 COHORT/
 GVCF/
+
+tests
+.github
+ci-out
+cd-run*
