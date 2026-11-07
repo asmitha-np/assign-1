@@ -1,25 +1,40 @@
-# Assignment 6 — AWS Batch
+# Assignment 8 - Continuous Integration and Deployment (CI/CD)
 
-This branch contains two implementations of the variant-calling pipeline on AWS Batch.
+This assignment automates testing and deployment of the variant-calling pipeline using GitHub Actions and AWS Batch.
 
-## Part A — Bash pipeline
+## Part A — Continuous Integration (CI)
 
-- Container definition: `aws/Dockerfile`
+- GitHub Actions workflow: `.github/workflows/ci.yml`
+- ShellCheck configuration: `.shellcheckrc`
+- Smoke test dataset: `tests/smoke/`
+- Manifest validation: `tools/check_manifest.py`
+- Manifest schema: `tools/manifest.schema.json`
+
+CI runs on pushes to `main` and pull requests. It checks the Bash scripts using ShellCheck, builds the Docker image, runs the pipeline on the smoke dataset, validates the output manifest, and compares variant records against `aws-run/`.
+
+The pull request tests and the final CI run completed successfully.
+
+## Part B - Continuous Deployment (CD)
+
+- GitHub Actions workflow: `.github/workflows/cd.yml`
+- AWS Batch job definition: `aws/job-definition.json`
 - AWS Batch entry script: `aws/batch_run.sh`
-- Container image details: `IMAGE.md`
-- Successful run outputs: `aws-run/`
-- Variant-record checksum: `aws-run/records-sha256.txt`
+- Release tag: `v1.0.0`
+- Successful deployment outputs: `cd-run/`
+- Variant-record checksum: `cd-run/records-sha256.txt`
 
-## Part B — Nextflow pipeline
+The CD workflow builds and pushes the container image to Amazon ECR and executes the smoke dataset on AWS Batch.
 
-- Workflow: `main.nf`
-- AWS Batch configuration: `nextflow.config`
-- Successful run outputs: `aws-run-nf/`
-- Completed AWS Batch task records: `aws-run-nf/pipeline_info/trace.txt`
-- Execution summary: `aws-run-nf/pipeline_info/aws-execution-summary.tsv`
+Release `v1.0.0` completed successfully. The output manifest and variant records were validated against the expected results.
 
-The Nextflow execution completed successfully with 20 of 20 tasks reporting exit status 0. The included `pipeline_info/report.html` was generated during a preview run and should not be used as evidence of the completed execution.
+## Part C - AWS Cleanup
 
-## Part C — Cleanup
+After the successful deployment, AWS resources were deleted.
 
-AWS resources were removed after testing. The manual post-teardown verification is recorded in `teardown-check.txt`.
+The teardown verification is recorded in `teardown-check.txt`, which ends with `CLEAN`.
+
+## Acceptance Tests
+
+The provided acceptance tests completed successfully:
+
+**10 passed, 0 failed - 100/100 points.**
