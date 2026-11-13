@@ -1,4 +1,4 @@
-# Assignment 9 — A Database of Your Runs
+# Assignment 9 - A Database of Your Runs
 
 This assignment organizes the variant-calling pipeline runs from previous assignments into a SQLite database. A Python loader imports run metadata, sample information, variants, and output checksums, allowing results from different runs to be queried together.
 
@@ -28,12 +28,12 @@ The generated `runs.db` is excluded from Git.
 
 ## SQL Queries
 
-1. `q1.sql` — Run summary, platform, sample count, and duration.
-2. `q2.sql` — Runs containing sample NA12878.
-3. `q3.sql` — Total variants and PASS variants per run.
-4. `q4.sql` — Sample metadata and number of runs per sample.
-5. `q5.sql` — VCF file locations and SHA-256 checksums.
-6. `q6.sql` — Sample counts by sex for each run.
+1. `q1.sql` - Run summary, platform, sample count, and duration.
+2. `q2.sql` - Runs containing sample NA12878.
+3. `q3.sql` - Total variants and PASS variants per run.
+4. `q4.sql` - Sample metadata and number of runs per sample.
+5. `q5.sql` - VCF file locations and SHA-256 checksums.
+6. `q6.sql` - Sample counts by sex for each run.
 
 ## Acceptance Tests
 
