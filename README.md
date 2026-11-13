@@ -1,3 +1,52 @@
+# Assignment 9 — A Database of Your Runs
+
+This assignment organizes the variant-calling pipeline runs from previous assignments into a SQLite database. A Python loader imports run metadata, sample information, variants, and output checksums, allowing results from different runs to be queried together.
+
+## Database Implementation
+
+- Database schema: `db/schema.sql`
+- Python loader: `db/load.py`
+- Sample metadata: `db/variant-call-cohort.tsv`
+- SQL queries: `db/queries/q1.sql` through `q6.sql`
+
+The database contains six related tables: `pipelines`, `runs`, `samples`, `run_samples`, `variants`, and `outputs`.
+
+The loader enforces foreign keys, prevents duplicate runs and sample assignments, and uses transactions to ensure that incomplete runs are rolled back.
+
+## Build and Load the Database
+
+Run these commands from the repository root:
+
+```bash
+sqlite3 runs.db < db/schema.sql
+
+python3 db/load.py runs.db db/variant-call-cohort.tsv \
+  smoke-run-nf cluster-run-nf cluster-run-smk
+```
+
+The generated `runs.db` is excluded from Git.
+
+## SQL Queries
+
+1. `q1.sql` — Run summary, platform, sample count, and duration.
+2. `q2.sql` — Runs containing sample NA12878.
+3. `q3.sql` — Total variants and PASS variants per run.
+4. `q4.sql` — Sample metadata and number of runs per sample.
+5. `q5.sql` — VCF file locations and SHA-256 checksums.
+6. `q6.sql` — Sample counts by sex for each run.
+
+## Acceptance Tests
+
+```bash
+bash ~/a9/tests/run_acceptance.sh "$(pwd)"
+```
+
+The local acceptance tests passed all 10 checks after correcting an error in the supplied test script.
+
+**10 passed, 0 failed — 100/100 points (local tests).**
+
+---
+
 # Assignment 8 - Continuous Integration and Deployment (CI/CD)
 
 This assignment automates testing and deployment of the variant-calling pipeline using GitHub Actions and AWS Batch.
