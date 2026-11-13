@@ -12,3 +12,6 @@ nf-head-*.out
 .snakemake/
 logs/
 slurm/*.out
+
+# Assignment 9 - SQLite
+*.db
